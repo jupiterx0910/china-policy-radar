@@ -15,6 +15,8 @@ sources:
     accessed: 2026-10-09
 tags: [新质生产力, 人工智能+, 科技创新, 产业政策, 顶层设计]
 supersedes: null
+level: central
+status: structured
 ---
 
 # 中共中央 国务院关于发展新质生产力的意见

@@ -11,6 +11,7 @@ sources:
 tags: [数字人才]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 《加快数字人才培育支撑数字经济发展行动方案（2024—2026年）》

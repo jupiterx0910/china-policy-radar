@@ -11,6 +11,7 @@ sources:
 tags: [低空经济]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 国家发展改革委关于印发《低空经济及其核心产业统计分类（试行）》的通知

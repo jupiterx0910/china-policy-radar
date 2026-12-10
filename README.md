@@ -4,8 +4,8 @@
 > 把中国的政策文件变成**结构化、可追溯、机器可读**的数据层。
 > 每条结论都带原始出处链接。没有引用，不予收录。
 >
-> 覆盖口径：**14 条已结构化（含条款级原文摘录）＋ 76 条为带一手链接的索引条目（`status: pending`，条款未补录）**。
-> 实时数字以 `index.json` 的 `count_by_status` 为准；pending 条目**不得**用于任何条款性表述。
+> 覆盖口径：**实时条数与 `structured` / `pending` 分布以 [`index.json`](index.json) 的 `count` 与 `count_by_status` 为准**（含 L2 三大主题族与 L3 中央→部委→财政实际口径上下位映射）。
+> `status: pending` 条目仅含元数据与一手链接，条款未补录，**不得**用于任何条款性表述。
 
 A machine-readable, source-cited index of Chinese policy documents — built for humans **and AI agents**.
 
@@ -24,90 +24,89 @@ A machine-readable, source-cited index of Chinese policy documents — built for
 这个仓库做三件别人不做的事：
 
 1. **一手原文 + 可追溯引用**：不转述、不洗稿，每条都是一手文件的结构化摘录，附官方来源 URL
-2. **政策 Diff**：追踪同一主题文件的版本演进——哪条是新加的，哪条被删了
-3. **落地链条**：中央文件 → 部委细则 → 地方实施方案，三级对照
+2. **政策 Diff（L2）**：追踪同一主题族文件的口径与参数演进，支持任意两份已结构化政策的条款级对齐对比
+3. **落地链条（L3）**：中央总纲 → 部委细则 → 财政/贴息实际口径 → 地方实施方案，上下位证据可追溯
 
 ## 目录结构
 
 ```
-data/<年>/<发布日期>-<slug>.md     一条政策 = 一个文件
-catalog/                          自动生成的历年政策清单
-topics/                           专题（OPC 一人公司等）
-frameworks/                       通用分析框架
-diffs/<政策族>.md                  同一主题文件的措辞演进追踪
-scoreboard/<政策>.md               政策发布后的回测记分牌
-schema/policy.schema.json         数据格式定义
-scripts/fetch_gov.py              抓取单篇政策原文
-scripts/watch_gov.py              政策巡检（发现新文件；早于 180 天的历史条目不报为新政策）
-scripts/build_catalog.py          生成政策清单
-scripts/build_index.py            生成机器可读索引
+data/<年>/<发布日期>-<slug>.md     一条政策 = 一个文件（唯一事实层）
+catalog/                          历年政策清单（人工核验 + 机器扫描）
+diffs/<政策族>-timeline.md         L2 三大主题族演进时间轴与 L3 落地树
+docs/                             交互式 Web 看板（检索 / L2 时间轴 / L3 落地链 / 条款对比器）
+docs/data/radar-data.json         前端零后端全量数据包（含抽取出的 clauses[] 与 targets[]）
+schema/policy.schema.json         L1/L2/L3 数据格式定义
+schema/families.json              L2 主题族注册表与逐字核实演进链
+scripts/policy_parser.py          统一解析层（容错 YAML + 原文条款/分析物理隔离抽取）
+scripts/validate_data.py          Schema、一手来源铁律与上下位引用无环校验
+scripts/diff_policy.py            L2 时间轴生成与跨版本条款级对比引擎
+scripts/query_policy.py           命令行检索、L3 落地树与规范引用输出 CLI
+scripts/build_index.py            确定性生成 index.json + radar-data.json + feed.xml
 scripts/build_stubs.py            catalog → data stub 生成（status: pending）
+scripts/fetch_gov.py              抓取单篇政策原文（*.gov.cn 围栏保护）
+scripts/watch_gov.py              政策巡检（发现新文件；180 天时效闸门）
 scripts/check_links.py            外链失效巡检
-state/seen.json                   巡检状态（已知文件）
-DATA-SOURCES.md                   六环证据链数据源矩阵
-ROADMAP.md                        长线路线图
-index.json                        机器可读索引（给 AI agent）
-sitemap.md                        全部入口一览
-AGENTS.md                         给 AI agent 的接入说明
-llms.txt                          站点说明（GEO）
+tests/                            单元测试套件（python3 -m unittest discover -s tests）
+index.json                        机器可读总索引（给 AI agent）
+feed.xml                          Atom 1.0 订阅源
+topics/ · frameworks/ · scoreboard/ · CHANNELS.md   专题、框架、回测记分牌与可申报通道
+sitemap.md · AGENTS.md · llms.txt                   站点地图与 AI 接入说明
 DISCLAIMER.md / COMPLIANCE.md / LICENSE / CORRECTIONS.md / CONTRIBUTING.md   治理文件
 ```
 
 ## 现在可以看到什么
 
+- **[🖥️ 交互式 Web 看板（`docs/`）](docs/index.html)**：全文与条款检索、L2 三大主题族演进时间轴、L3 落地链条追踪树、跨版本条款对比器
+- **[「人工智能+」政策族时间轴](diffs/AI-plus-timeline.md)**：中央动词链（开展→持续推进→深入实施→全面实施→深化拓展）+ 十余份部委行业专项
+- **[「数据要素」政策族时间轴](diffs/data-elements-timeline.md)**：数据要素× → 公共数据授权运营总纲 → 数据产业与流通服务机构（AI 高质量数据集）
+- **[「设备更新（两新）」政策族时间轴](diffs/equipment-renewal-timeline.md)**：国发〔2024〕7号总纲 → 部委分行业方案 → 财政贴息 1%→1.5%+科技创新贷款三轮迭代
 - **[🧭 赛道进入评估框架](frameworks/sector-entry-evaluation.md)**：退出残值判据——判断任何方向值不值得下注（含餐饮 vs OPC 对比）
-- **[🎯 可申报通道清单](CHANNELS.md)**：从两份专项行动文件提取的资金与项目通道（含 600.6 亿国家 AI 产业投资基金）
+- **[🎯 可申报通道清单](CHANNELS.md)**：从专项行动文件提取的资金与项目通道（含 600.6 亿国家 AI 产业投资基金）
 - **[📌 专题：OPC 一人公司](topics/OPC-one-person-company.md)**：国家/省/市政策 16 份 + [案例清单](topics/OPC-cases.md) + [海外对照](topics/OPC-overseas.md)
-- **[政策清单](catalog/2024-now-central-policies.md)**：2024 年至今中央及部委政策，全部带原文链接（结构化条数以 `index.json` 的 `count` / `count_by_status` 为准，不在此处硬编码）
-- **[人工核验清单](catalog/central-ai-tech-2024-2026.md)**：27 份重点文件，逐页核对
-- **[「人工智能+」政策族](diffs/AI-plus-timeline.md)**：用词演进（开展→持续推进→深入实施→全面实施→深化拓展）+ **13 份部委逐行业专项文件**
-- **[「人工智能+制造」结构化](data/2025/2025-12-25-ai-plus-manufacturing.md)**：7 大任务 21 项措施 + 2 附件
-- **[「人工智能+软件」结构化](data/2026/2026-09-11-ai-plus-software.md)**：6 方面 19 项任务
-- **[2026-11-21 结构化批次](docs/structure-batch-2026-11-21.md)**：11 份「人工智能+」行业文件补录条款，44 段引用逐字校验
 - **[回测记分牌](scoreboard/2026-10-09-xin-zhi-shengchanli.md)**：新质生产力意见的 T0 基线数据与观察节点
 
 
-## 数据流水线（可复算，不靠人肉同步）
+## 数据流水线（可复算，CI 零漂移闸门）
 
 ```mermaid
 flowchart LR
-    A["catalog/*.md<br/>人工核验的清单表格"] --> B["scripts/build_stubs.py<br/>清单 → data/ stub（status: pending）"]
-    B --> C["data/&lt;年&gt;/&lt;日期&gt;-&lt;slug&gt;.md<br/>一条政策 = 一个文件"]
-    C --> D["scripts/build_index.py<br/>确定性重建"]
-    D --> E["index.json<br/>count / count_by_status / entries"]
-    E --> F["AI Agent / 研究者<br/>带 URL 直接引用"]
-    C --> G["scripts/check_links.py<br/>外链失效巡检"]
+    A["catalog/*.md + 官方原文"] --> B["data/&lt;年&gt;/&lt;日期&gt;-&lt;slug&gt;.md<br/>唯一事实层"]
+    B --> C["scripts/policy_parser.py<br/>+ validate_data.py 校验"]
+    C --> D["scripts/diff_policy.py<br/>diffs/*-timeline.md"]
+    C --> E["scripts/build_index.py<br/>确定性构建"]
+    E --> F["index.json + feed.xml<br/>AI Agent / RSS 订阅"]
+    E --> G["docs/data/radar-data.json<br/>docs/ 交互式 Web 看板"]
 ```
 
-铁律：`data/` 是唯一事实层，`index.json` 是它的确定性投影；两者不一致视为 bug（见 `CORRECTIONS.md` C-004）。
+铁律：`data/`（配合 `schema/families.json`）是唯一事实层，`index.json`、`docs/data/radar-data.json`、`feed.xml` 与自动时间轴均为确定性投影，PR 阶段由 CI 校验零漂移。
 
-## AI Agent 30 秒接入
+## 本地 CLI 与 AI Agent 30 秒接入
 
 ```bash
-# 1) 拉索引（机器可读，含 count_by_status 与每条的一手来源 URL）
-curl -s https://raw.githubusercontent.com/Focus688/china-policy-radar/master/index.json \
-  | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['count'], d['count_by_status'])"
+# 1) 本地 CLI 检索条款、查看 L3 落地树、做跨版本条款对比
+python3 scripts/query_policy.py 贴息
+python3 scripts/query_policy.py --tree equipment-renewal
+python3 scripts/diff_policy.py --compare 2024-06-25-equipment-renewal 2026-01-21-equipment-renewal
 
-# 2) 按主题过滤（示例：人工智能+）
+# 2) 远程拉取 index.json（含 count_by_status / count_by_level / count_by_family 与一手 URL）
 curl -s https://raw.githubusercontent.com/Focus688/china-policy-radar/master/index.json \
-  | python3 -c "import json,sys; d=json.load(sys.stdin); \
-[print(e['date'], e['title'][:40], e['sources'][0]['url']) for e in d['entries'] if '人工智能' in e.get('title','')][:5]"
+  | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['count'], d['count_by_status'], d['count_by_family'])"
 ```
 
 引用任何一条时请连同 `sources[0].url` 一起给出——没有 URL 的转述不进本仓库，也不应被引用。
 
-## 数据规范（摘要）
+## 数据规范（v2 摘要）
 
-每条政策记录必须包含：
+每条政策记录包含：
 
 | 字段 | 说明 |
 |---|---|
-| `title` | 文件全称，与原文一致 |
-| `issuer` | 发文机关 |
-| `date` | 印发日期（YYYY-MM-DD） |
-| `sources[]` | **至少一个一手来源 URL**（gov.cn / 新华社 / 部委官网）|
-| 条款摘录 | 见正文「重点条款原文摘录」小节，逐字取自原文并按条编号（`clauses[]` 机器字段尚未落库，勿按 schema 假定其存在） |
-| `tags[]` | 主题标签 |
+| `title` / `issuer` / `date` / `doc_number` | 文件全称、发文机关数组、成文/印发日期（YYYY-MM-DD）、发文字号 |
+| `sources[]` | **至少一个 `type: primary` 一手来源 URL**（gov.cn / 部委官网）|
+| `status` | `structured`（含逐字核验原文条款）或 `pending`（仅元数据 stub） |
+| `policy_family` / `family_role` | L2 主题族标识（`ai-plus` / `data-elements` / `equipment-renewal`）及族内角色 |
+| `level` / `parent_id` / `parent_basis` | L3 落地层级（`central`/`ministerial`/`fiscal`/`local`）、上位政策 ID 及依据（`explicit` 原文明示 / `inferred` 归类判断） |
+| 条款摘录 `clauses[]` | 由 `policy_parser.py` 从正文「重点条款原文摘录」抽取并输出至 `docs/data/radar-data.json`，与「分析（非原文）」物理隔离 |
 
 > 铁律：**没有一手来源 URL 的条目，一律不收。** 宁可少，不可假。
 >

@@ -11,6 +11,12 @@ sources:
 tags: [数据要素]
 status: pending
 supersedes: null
+policy_family: data-elements
+family_role: implementation
+level: ministerial
+parent_id: 2024-12-30-data-industry
+parent_basis: inferred
+parent_evidence: null
 ---
 
 # 关于加强数据要素学科专业建设和数字人才队伍建设的意见

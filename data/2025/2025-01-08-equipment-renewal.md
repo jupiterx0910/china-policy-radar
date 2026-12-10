@@ -11,6 +11,13 @@ sources:
 tags: [设备更新, 消费]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: supplement
+level: fiscal
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为全面贯彻党的二十大和二十届二中、三中全会精神，认真落实中央经济工作会议部署，根据《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），经国务院同意，现将2025年加力扩围实施大规模设备更新和消费品以旧换新政策通知如下。"
+diff_notes: "2025 年度加力扩围：中央财政贴息提至 1.5 个百分点并叠加超长期特别国债额外贴息"
 ---
 
 # 关于2025年加力扩围实施大规模设备更新和消费品以旧换新政策的通知

@@ -11,6 +11,7 @@ sources:
 tags: [算力基础设施]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 工业和信息化部关于印发《算力互联互通行动计划》的通知

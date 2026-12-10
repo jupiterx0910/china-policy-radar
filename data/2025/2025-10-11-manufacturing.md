@@ -11,6 +11,7 @@ sources:
 tags: [智能制造]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 工业和信息化部等七部门关于印发《深入推动服务型制造创新发展实施方案（2025—2028年）》的通知

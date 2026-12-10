@@ -11,6 +11,12 @@ sources:
 tags: [数据要素]
 status: pending
 supersedes: null
+policy_family: data-elements
+family_role: governance
+level: ministerial
+parent_id: null
+parent_basis: null
+parent_evidence: null
 ---
 
 # 促进和规范数据跨境流动规定

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <title>中国政策雷达 · China Policy Radar</title>
+  <subtitle>条款级中国政策结构化追踪（一手来源 · L2 跨版本演进 · L3 落地链条 · 非官方开源项目）</subtitle>
+  <id>https://github.com/Focus688/china-policy-radar</id>
+  <link rel="alternate" type="text/html" href="https://github.com/Focus688/china-policy-radar"/>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/feed.xml"/>
+  <updated>2026-10-09T00:00:00Z</updated>
+  <author><name>China Policy Radar (Unofficial Open-Source Project)</name></author>
+  <entry>
+    <id>urn:china-policy-radar:2026-10-09-xin-zhi-shengchanli-yijian</id>
+    <title>中共中央 国务院关于发展新质生产力的意见</title>
+    <link rel="alternate" href="https://www.gov.cn/yaowen/liebiao/202610/content_7082819.htm"/>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <category term="新质生产力"/>
+    <category term="人工智能+"/>
+    <category term="科技创新"/>
+    <category term="产业政策"/>
+    <category term="顶层设计"/>
+    <summary type="text">[中央|已结构化 7 条条款] 发文：中共中央、国务院。摘录示例（原文）：“（七）培育壮大新兴产业：加快新一代信息技术、新能源、新材料、智能网联新能源汽车、机器人、生物医药、高端装备、航空航天等战略性新兴产业发展，因地制宜建设各具特色、优势互补的战略性新兴产业集群……避免"内卷式"竞争。在确保安全前提下，推动低空经济、商业航天健康有序发展。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-09-11-ai-plus-software</id>
+    <title>"人工智能+软件"专项行动实施方案</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202609/content_7080773.htm"/>
+    <updated>2026-09-02T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="软件"/>
+    <category term="工信部"/>
+    <category term="专项行动"/>
+    <category term="智能体"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 8 条条款] 发文：工业和信息化部（工信部信发〔2026〕209号）。摘录示例（原文）：“一、总目标：到 2028 年，软件和信息技术服务业智能化水平显著提升……推广应用覆盖 2 万家规模以上软件企业，关键软件智能化升级取得显著成效，累计组织实施 100 项软件企业智能化技改项目，以智能体软件为代表的软件新形态加速涌现，在重点行业打造 100 个智能体软件标杆应用……孵化 5 个”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-07-08-ai-plus</id>
+    <title>关于加快推进“人工智能＋人社”应用发展的实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202607/content_7074732.htm"/>
+    <updated>2026-07-08T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：人力资源社会保障部（人社部发〔2026〕40号）。摘录示例（原文）：“（一）总体思路：总体思路坚持以习近平新时代中国特色社会主义思想为指导，贯彻落实党的二十大和二十届历次全会精神，认真落实党的二十届四中全会部署，完整准确全面贯彻新发展理念，统筹高质量发展和高水平安全，加强人力资源开发利用，加快落实“人工智能＋”行动，推动人工智能产业和人社工作协同优化，开拓创新人社”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-06-18-ai-plus</id>
+    <title>商务部等8部门关于加快“人工智能+消费”发展的实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202606/content_7072672.htm"/>
+    <updated>2026-06-18T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="消费"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：商务部等8部门（商建发2026年第89号）。摘录示例（原文）：“（一）增加人工智能产品新供给：完善人工智能新产品研发机制，加快推出新一代人工智能手机、智能电脑、智能电视，推广智能家电、智能厨卫、智能照明等智能家居产品，推动消费电子产品和家居家电产品更新换代。培育智能穿戴消费市场，加强人工智能眼镜等新产品研发推广，重点打造实时翻译、移动支付等显示度高的消费场景。加力支持智能”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-06-10-ai-plus</id>
+    <title>工业和信息化部关于印发《“人工智能+信息通信”创新发展实施意见（2026—2028年）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202606/content_7071755.htm"/>
+    <updated>2026-06-10T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：工业和信息化部（工信部通信〔2026〕121号）。摘录示例（原文）：“（一）推动信息通信智能化技术演进发展：聚焦5G-A/6G、新一代光网络、“IPv6+”、工业互联网等领域与人工智能融合发展，开展人工智能驱动的新型网络架构研究，加强移动通信空口智能化、网络高等级自智、网络内生智能、天基计算网络、智能体互联网等一批关键核心技术攻关。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-06-02-energy</id>
+    <title>国家发展改革委等部门关于印发《非化石能源电力消费核算指南（试行）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202606/content_7070873.htm"/>
+    <updated>2026-06-02T00:00:00Z</updated>
+    <category term="能源"/>
+    <category term="消费"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（发改能源〔2026〕622号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-05-08-ai-plus</id>
+    <title>国家发展改革委 国家能源局 工业和信息化部 国家数据局印发《关于促进人工智能与能源双向赋能的行动方案》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202605/content_7068153.htm"/>
+    <updated>2026-05-08T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="数据要素"/>
+    <category term="能源"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：国家发展改革委、国家能源局、工业和信息化部、国家数据局（国能发科技〔2026〕34号）。摘录示例（原文）：“（一）统筹优化能源资源与算力布局：统筹大型新能源基地与国家算力枢纽规划布局，推动算力设施、互联网骨干直联点在新能源富集地区有序合理汇集，促进新能源就近就地消纳。结合地区能源、水资源等承载力，探索百万千瓦级人工智能算力设施与配套能源系统协同建设，选择具备条件的地区开展试点，推动算电协同一体化发展。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-04-10-ai-plus-2</id>
+    <title>教育部等五部门关于印发《“人工智能+教育”行动计划》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202604/content_7065138.htm"/>
+    <updated>2026-04-10T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="教育"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：教育部等五部门（教科信〔2026〕1号）。摘录示例（原文）：“（一）加快普及中小学生的人工智能教育：持续完善《中小学人工智能通识教育指南》，开齐开足开好人工智能相关课程。推动人工智能教育全面纳入地方课程体系，指导各地研制人工智能课程指南，明确各学段课程目标、内容与课时要求。鼓励开展人工智能跨学科教学，推动人工智能教育融入课后服务、研学实践等环节。坚持科技教育与人文教育相结合，注”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-04-10-ai-plus</id>
+    <title>人工智能拟人化互动服务管理暂行办法</title>
+    <link rel="alternate" href="https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm"/>
+    <updated>2026-04-10T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：国家网信办等。摘录示例（原文）：“第十四条未成年人保护（最硬的一条）：第十四条 拟人化互动服务提供者不得向未成年人提供虚拟亲属、虚拟伴侣等虚拟亲密关系的服务；向不满十四周岁未成年人提供其他拟人化互动服务的，应当取得未成年人的父母或者其他监护人的同意。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-04-03-ai-plus-2</id>
+    <title>工业和信息化部等十部门关于印发《人工智能科技伦理审查与服务办法（试行）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202604/content_7064646.htm"/>
+    <updated>2026-04-03T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="AI治理"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：工业和信息化部等十部门（工信部联科〔2026〕75号）。摘录示例（原文）：“第十五条审查重点（六方面）：第十五条 委员会或服务中心开展人工智能科技伦理审查，重点关注以下方面：（一）在人类福祉方面，人工智能科技活动是否具有科学价值、社会价值；研究目标对增进人类福祉、实现社会可持续发展等是否具有积极作用；人工智能科技活动的风险是否受益合理。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-04-03-ai-plus</id>
+    <title>国家药监局关于“人工智能+药品监管”的实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202604/content_7064591.htm"/>
+    <updated>2026-04-03T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="监管"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：国家药监局（国药监综〔2026〕6号）。摘录示例（原文）：“二（一）构建人机协同智能审评审批体系：推动申报资料电子提交标准化、结构化，完善审评审批知识库，加快“两品一械”审评审批大模型与智能体研发应用，高效赋能产品智能分类、任务分配、资料审查、知识检索、问题识别、报告生成、制证送达等场景，显著提升审评审批质效。聚焦地方监管部门在审评审批工作中的高频场景，按照国家局指导，省级药”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-03-12-doc-c42f8cbe</id>
+    <title>关于"十五五"规划纲要的决议</title>
+    <link rel="alternate" href="https://www.gov.cn/yaowen/liebiao/202603/content_7062501.htm"/>
+    <updated>2026-03-12T00:00:00Z</updated>
+    <category term="顶层设计"/>
+    <summary type="text">[中央|status:pending 仅元数据] 发文：全国人大。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-03-05-gov-work-report</id>
+    <title>政府工作报告（2026）</title>
+    <link rel="alternate" href="https://www.gov.cn/gongbao/2026/issue_12646/202603/content_7064134.html"/>
+    <updated>2026-03-05T00:00:00Z</updated>
+    <category term="政府工作报告"/>
+    <summary type="text">[中央|status:pending 仅元数据] 发文：国务院。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-02-18-ai-plus</id>
+    <title>国家发展改革委等部门关于加快招标投标领域人工智能推广应用的实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202602/content_7058164.htm"/>
+    <updated>2026-02-18T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：国家发展改革委等部门（发改法规〔2026〕195号）。摘录示例（原文）：“（一）「人工智能+」招标：辅助招标人对行业趋势、市场供需、资源要素等进行综合研判，准确理解、分析有关项目的投资审批、招标投标、履约验收等信息，生成客观量化的招标需求、技术和商务条件，从源头提高招标的科学合理性。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-02-09-data-elements</id>
+    <title>国家数据局等部门关于培育数据流通服务机构 加快推进数据要素市场化价值化的意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202602/content_7057405.htm"/>
+    <updated>2026-02-09T00:00:00Z</updated>
+    <category term="数据要素"/>
+    <category term="family:data-elements"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：国家数据局等部门（国数政策〔2026〕6号）。摘录示例（原文）：“（一）引导数据交易所强化综合服务功能：推动数据交易所（中心）发挥引领带动作用，探索完善数据流通交易规则和标准，强化合规保障、供需匹配等基础服务功能，增强价格发现、产品开发、生态培育等综合服务功能，构建全链条数据流通交易服务体系，提升高质量数据集等各类数据产品和服务流通交易效率。鼓励公共数据产品和服务通过数据交易所（中”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-02-02-low-altitude</id>
+    <title>市场监管总局等部门关于印发《低空经济标准体系建设指南（2025年版）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202602/content_7056835.htm"/>
+    <updated>2026-02-02T00:00:00Z</updated>
+    <category term="低空经济"/>
+    <category term="监管"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-01-21-equipment-renewal</id>
+    <title>关于优化实施设备更新贷款财政贴息政策的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202601/content_7055549.htm"/>
+    <updated>2026-01-21T00:00:00Z</updated>
+    <category term="设备更新"/>
+    <category term="family:equipment-renewal"/>
+    <summary type="text">[财政口径|已结构化 4 条条款] 发文：财政部、国家发展改革委、中国人民银行、金融监管总局（财金〔2026〕2号）。摘录示例（原文）：“一、扩大支持范围：经营主体实施设备更新行动且银行向其发放贷款的，中央财政对经营主体的设备更新项目相关固定资产贷款本金贴息1.5个百分点，按照相关固定资产贷款发放之日起予以贴息，贴息期限不超过2年。将科技创新和技术改造再贷款政策支持的、银行2026年起新发放的科技创新类贷款纳入中央财政贴息支持范围。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-01-07-ai-plus</id>
+    <title>工业和信息化部办公厅关于印发《工业互联网和人工智能融合赋能行动方案》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202601/content_7054192.htm"/>
+    <updated>2026-01-07T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 4 条条款] 发文：工业和信息化部办公厅（工信厅信管〔2025〕76号）。摘录示例（原文）：“（二）提高工业互联网平台智能化水平：基于深度学习、大模型等技术，强化工业互联网平台的要素连接、智能分析、资源配置等能力。鼓励工业互联网平台企业加快基于人工智能的低代码、无代码技术创新，提升工业 APP 开发效率和系统集成能力。探索依托工业互联网平台打造“模型池”的路径，培育上线一批工业模型产品。推动平台底层架构、数”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-12-30-equipment-renewal</id>
+    <title>国家发展改革委 财政部关于2026年实施大规模设备更新和消费品以旧换新政策的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202512/content_7053236.htm"/>
+    <updated>2025-12-30T00:00:00Z</updated>
+    <category term="设备更新"/>
+    <category term="消费"/>
+    <category term="family:equipment-renewal"/>
+    <summary type="text">[财政口径|status:pending 仅元数据] 发文：见官方原文（发改环资〔2025〕1745号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-12-30-doc-cc768c4b</id>
+    <title>工业和信息化部办公厅关于加快推进国家新型互联网交换中心创新发展的指导意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202512/content_7053237.htm"/>
+    <updated>2025-12-30T00:00:00Z</updated>
+    <category term="待分类"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（工信厅信管〔2025〕67号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-12-26-low-altitude</id>
+    <title>国家发展改革委关于印发《低空经济及其核心产业统计分类（试行）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202512/content_7052866.htm"/>
+    <updated>2025-12-26T00:00:00Z</updated>
+    <category term="低空经济"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（发改低空〔2025〕1676号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-12-25-ai-plus-manufacturing</id>
+    <title>"人工智能+制造"专项行动实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202601/content_7054201.htm"/>
+    <updated>2025-12-25T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="制造业"/>
+    <category term="工信部"/>
+    <category term="专项行动"/>
+    <category term="新型工业化"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|已结构化 7 条条款] 发文：工业和信息化部、中央网信办、国家发展改革委、教育部、商务部、国务院国资委、市场监管总局、国家数据局（工信部联科〔2025〕279号）。摘录示例（原文）：“一、总目标：到 2027 年，我国人工智能关键核心技术实现安全可靠供给，产业规模和赋能水平稳居世界前列。推动 3－5 个通用大模型在制造业深度应用，形成特色化、全覆盖的行业大模型，推出 1000 个高水平工业智能体，打造 100 个工业领域高质量数据集，推广 500 个典型应用场景。培育 2”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-12-05-ai-plus</id>
+    <title>中国民用航空局关于印发推动“人工智能+民航”高质量发展实施意见的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202512/content_7050374.htm"/>
+    <updated>2025-12-05T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（民航发〔2025〕24号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-12-03-data-elements</id>
+    <title>关于加强数据要素学科专业建设和数字人才队伍建设的意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202512/content_7050192.htm"/>
+    <updated>2025-12-03T00:00:00Z</updated>
+    <category term="数据要素"/>
+    <category term="family:data-elements"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（发改数据〔2025〕1425号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-11-06-ai-plus</id>
+    <title>工业和信息化部办公厅关于开展2025年人工智能产业及赋能新型工业化创新任务揭榜挂帅工作的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202511/content_7047250.htm"/>
+    <updated>2025-11-06T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（工信厅科函〔2025〕427号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-11-04-ai-plus</id>
+    <title>关于促进和规范“人工智能+医疗卫生”应用发展的实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202511/content_7047018.htm"/>
+    <updated>2025-11-04T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（国卫办规划发〔2025〕30号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-10-28-five-year-plan</id>
+    <title>中共中央关于制定国民经济和社会发展第十五个五年规划的建议</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/202510/content_7046050.htm"/>
+    <updated>2025-10-28T00:00:00Z</updated>
+    <category term="顶层设计"/>
+    <summary type="text">[中央|status:pending 仅元数据] 发文：中共中央。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-10-11-manufacturing</id>
+    <title>工业和信息化部等七部门关于印发《深入推动服务型制造创新发展实施方案（2025—2028年）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202510/content_7043986.htm"/>
+    <updated>2025-10-11T00:00:00Z</updated>
+    <category term="智能制造"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（工信部联政法〔2025〕202号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-09-12-ai-plus</id>
+    <title>国家发展改革委 国家能源局关于推进“人工智能+”能源高质量发展的实施意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202509/content_7040253.htm"/>
+    <updated>2025-09-12T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="能源"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（国能发科技〔2025〕73号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-08-26-ai-plus</id>
+    <title>国务院关于深入实施"人工智能+"行动的意见</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202508/content_7037862.htm"/>
+    <updated>2025-08-26T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[中央|已结构化 4 条条款] 发文：国务院（国发〔2025〕11号）。摘录示例（原文）：“二、“人工智能+”产业发展 · 推进工业全要素智能化发展：推动工业全要素智能联动，加快人工智能在设计、中试、生产、服务、运营全环节落地应用。着力提升全员人工智能素养与技能，推动各行业形成更多可复用的专家知识。加快工业软件创新突破，大力发展智能制造装备。……”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-08-08-energy</id>
+    <title>国家发展改革委 国家能源局关于印发《电力市场计量结算基本规则》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202508/content_7035710.htm"/>
+    <updated>2025-08-08T00:00:00Z</updated>
+    <category term="能源"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（发改能源规〔2025〕976号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-07-22-doc-a1522618</id>
+    <title>关于加强商业航天项目质量监督管理工作的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202507/content_7033049.htm"/>
+    <updated>2025-07-22T00:00:00Z</updated>
+    <category term="待分类"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-07-17-new-quality-productive-forces</id>
+    <title>市场监管总局 工业和信息化部关于印发《计量支撑产业新质生产力发展行动方案（2025—2030年）》的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202507/content_7032440.htm"/>
+    <updated>2025-07-17T00:00:00Z</updated>
+    <category term="新质生产力"/>
+    <category term="监管"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（国市监计量发〔2025〕59号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-06-30-ai-plus</id>
+    <title>国家知识产权局办公室关于开展“人工智能+”知识产权信息公共服务应用场景建设的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202506/content_7030006.htm"/>
+    <updated>2025-06-30T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（国知办函服字〔2025〕479号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2025-06-12-manufacturing</id>
+    <title>工业和信息化部办公厅 国家发展改革委办公厅关于开展生物制造中试能力建设平台培育工作的通知</title>
+    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202506/content_7027390.htm"/>
+    <updated>2025-06-12T00:00:00Z</updated>
+    <category term="智能制造"/>
+    <category term="生物制造"/>
+    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（工信厅联消费函〔2025〕234号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
+  </entry>
+</feed>

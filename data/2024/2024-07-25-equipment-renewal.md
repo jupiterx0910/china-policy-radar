@@ -11,6 +11,12 @@ sources:
 tags: [设备更新, 消费]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: supplement
+level: fiscal
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: inferred
+parent_evidence: null
 ---
 
 # 国家发展改革委 财政部印发《关于加力支持大规模设备更新和消费品以旧换新的若干措施》的通知

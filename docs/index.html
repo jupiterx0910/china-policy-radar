@@ -1,79 +1,229 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中国政策雷达 · China Policy Radar — 条款级政策追踪</title>
-<meta name="description" content="把中央政策原文变成带一手链接、条款级可定位的结构化数据。开源核心 + 深度订阅。">
-<link type="application/llms.txt" href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/llms.txt">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "中国政策雷达 China Policy Radar",
-  "description": "条款级中国政府政策结构化追踪：一手来源、条款定位、跨版本 Diff、落地链条追踪。",
-  "brand": {"@type": "Brand", "name": "Levi Focus"},
-  "offers": {"@type": "Offer", "availability": "https://schema.org/PreOrder", "price": "0", "priceCurrency": "CNY"}
-}
-</script>
-<style>
-  :root { --ink:#1a2332; --accent:#c0392b; --paper:#faf9f6; --muted:#6b7280; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--paper); color:var(--ink); line-height:1.7; }
-  .wrap { max-width:860px; margin:0 auto; padding:48px 24px; }
-  header { border-bottom:3px solid var(--accent); padding-bottom:24px; margin-bottom:40px; }
-  h1 { font-size:2rem; letter-spacing:1px; }
-  .tag { color:var(--accent); font-weight:600; margin-top:8px; }
-  h2 { font-size:1.25rem; margin:36px 0 12px; }
-  .card { background:#fff; border:1px solid #e5e1d8; border-radius:10px; padding:20px 24px; margin:14px 0; }
-  .layer { display:flex; gap:12px; align-items:baseline; }
-  .layer .no { font-size:1.4rem; font-weight:700; color:var(--accent); min-width:2.2em; }
-  table { width:100%; border-collapse:collapse; margin:14px 0; background:#fff; }
-  th,td { border:1px solid #e5e1d8; padding:10px 14px; text-align:left; font-size:.95rem; }
-  th { background:#f0ede6; }
-  .cta { background:var(--ink); color:#fff; border-radius:10px; padding:28px; margin-top:36px; }
-  .cta a { color:#ffd9d2; }
-  code { background:#f0ede6; padding:2px 6px; border-radius:4px; font-size:.9em; }
-  .fine { font-size:.85rem; color:var(--muted); margin-top:32px; border-top:1px solid #e5e1d8; padding-top:16px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国政策雷达 · China Policy Radar v2 — 条款检索 · L2 演进时间轴 · L3 落地链条 · 条款对比器</title>
+  <meta name="description" content="把中国政策原文变成带一手链接、条款级可定位的结构化数据：支持全文条款检索、L2 跨版本口径时间轴、L3 中央→部委→财政实际口径落地链条追踪与交互式条款对比器。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318222f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23b83227' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23faf8f4'/%3E%3C/svg%3E">
+  <link type="application/llms.txt" href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/llms.txt">
+  <link rel="alternate" type="application/atom+xml" title="China Policy Radar Atom Feed" href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "中国政策雷达 China Policy Radar (v2)",
+    "description": "条款级中国政策结构化开源数据集：一手官方链接、原文摘录与分析物理隔离、L2 主题族时间轴、L3 落地链条追踪与跨版本条款对比。",
+    "license": "https://github.com/Focus688/china-policy-radar/blob/master/LICENSE",
+    "url": "https://github.com/Focus688/china-policy-radar"
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <h1>中国政策雷达 <span style="color:var(--muted);font-size:1.1rem;">China Policy Radar</span></h1>
-  <p class="tag">把政策原文变成可定位、可对比、可追溯的结构化数据</p>
-  <p style="margin-top:12px;color:var(--muted);">核心数据永久开源 · 深度追踪服务筹备中</p>
-</header>
+  <!-- 顶部可信度与非官方声明栏（AGENTS.md 铁律） -->
+  <div class="credibility-bar">
+    <div class="container credibility-inner">
+      <div>
+        <strong>非官方开源项目</strong> · 全部条目附 gov.cn / 部委官网一手来源 · 严格区分「原文摘录」「分析（非原文）」与「未获取口径」
+      </div>
+      <div class="credibility-links">
+        <a href="./data/radar-data.json" target="_blank" rel="noopener">radar-data.json</a>
+        <a href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/index.json" target="_blank" rel="noopener">index.json</a>
+        <a href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/feed.xml" target="_blank" rel="noopener">Atom RSS</a>
+        <a href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        <a href="https://github.com/Focus688/china-policy-radar" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </div>
+  </div>
 
-<h2>解决什么问题</h2>
-<p>读中国政策文件最痛的不是"找不到"，而是：<strong>不知道哪句是新表述、哪条会落地、落地到哪个部委哪笔钱</strong>。转载号在搬运全文，没有人做条款级的活。</p>
+  <!-- 页头与实时统计条（动态读取自 radar-data.json，不硬编码易漂移数字） -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">中国政策雷达<span class="brand-en">China Policy Radar · v2</span></h1>
+          <p class="brand-subtitle">把政策原文变成可定位、可对比、可追溯落地链条的结构化开源数据</p>
+        </div>
+        <div class="legend-strip" aria-label="内容可信度图例">
+          <span class="badge badge-verbatim">原文摘录 · 高可信可逐字核对</span>
+          <span class="badge badge-analysis">分析（非原文）· 属判断非官方口径</span>
+          <span class="badge badge-status-pending">pending · 仅元数据未补条款</span>
+        </div>
+      </div>
 
-<h2>三层能力（建设中，进度透明）</h2>
-<div class="card layer"><span class="no">L1</span><div><strong>结构化原文</strong> ✅ 已上线 — 每条政策带一手来源链接（gov.cn 原文）、发文机关、条款级定位。<a href="https://github.com/Focus688/china-policy-radar" style="color:var(--accent);">看开源数据 →</a></div></div>
-<div class="card layer"><span class="no">L2</span><div><strong>跨版本 Diff</strong> ✅ 已上线首个主题族（<a href="https://github.com/Focus688/china-policy-radar/blob/master/diffs/AI-plus-timeline.md" style="color:var(--accent);">AI-plus-timeline.md</a>），措辞演变逐词对齐、持续扩展中。</div></div>
-<div class="card layer"><span class="no">L3</span><div><strong>落地链条追踪</strong> — 中央文件 → 部委细则 → 地方方案 → 财政实际口径，一条链走到底。<em>规划中</em></div></div>
+      <div class="stats-grid" aria-label="数据总览">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-label">已核验政策总条目（均带一手 URL）</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-structured">—</div>
+          <div class="stat-label">已结构化条目 / 原文条款摘录数</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-families">—</div>
+          <div class="stat-label">L2 核心主题族覆盖</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-links">—</div>
+          <div class="stat-label">L3 上下位落地映射链接</div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<h2>开源 vs 订阅</h2>
-<table>
-  <tr><th></th><th>开源核心（永久免费）</th><th>深度订阅（筹备中）</th></tr>
-  <tr><td>政策结构化数据</td><td>✅ 全量开放</td><td>✅ 包含</td></tr>
-  <tr><td>主题族 Diff 时间轴</td><td>抽样公开</td><td>✅ 全量 + 变更邮件提醒</td></tr>
-  <tr><td>落地链条追踪</td><td>—</td><td>✅ 按主题定制</td></tr>
-  <tr><td>数据格式</td><td>JSON / Markdown</td><td>API（规划）</td></tr>
-</table>
+  <!-- 四大交互功能导航栏 -->
+  <nav class="nav-tabs-wrap" aria-label="核心功能视图">
+    <div class="container nav-tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tab-btn-search" role="tab" aria-selected="true" data-tab="search">
+        <span class="tab-step">L1</span> 政策与条款检索
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-timeline" role="tab" aria-selected="false" data-tab="timeline">
+        <span class="tab-step">L2</span> 主题族演进时间轴
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-lineage" role="tab" aria-selected="false" data-tab="lineage">
+        <span class="tab-step">L3</span> 落地链条追踪
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-compare" role="tab" aria-selected="false" data-tab="compare">
+        <span class="tab-step">DIFF</span> 条款对比器
+      </button>
+    </div>
+  </nav>
 
-<div class="cta">
-  <h2 style="color:#fff;margin-top:0;">订阅意向登记</h2>
-  <p>深度订阅尚未开放定价。留下联系方式，L2 上线时第一批通知，并赠送一份主题族 Diff 样例。</p>
-  <p style="margin-top:12px;font-size:1.05rem;">📮 <a href="mailto:focus688@outlook.com?subject=政策雷达订阅意向">focus688@outlook.com</a>（邮件标题注明关注主题，如"AI+""专精特新"）</p>
-  <p style="margin-top:8px;">🐙 或 <a href="https://github.com/Focus688/china-policy-radar/issues/new">在仓库开 Issue</a> 留言</p>
-</div>
+  <main class="main-content container">
 
-<p class="fine">
-本页所有政策数据引自官方公开发布（gov.cn 及部委官网），分析与解读内容均标注「分析（非原文）」。抓取有误公开更正，不静默修改。建仓日期 2026-10-09，判据到期 2026-12-09——若届时无人使用，本项目收缩为纯自用工具，订阅计划随之取消。
-</p>
+    <!-- 视图 1：政策与条款检索 -->
+    <section id="view-search" class="view-panel active" role="tabpanel" aria-labelledby="tab-btn-search">
+      <div class="panel-card filter-bar">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="检索标题、发文字号（如 国发〔2025〕11号 / 财金〔2026〕2号）、机关、标签或已结构化条款原文（如 贴息 / 中试基地 / 高质量数据集）…"
+              aria-label="政策与条款全文检索"
+            >
+          </div>
+          <button type="button" class="btn" id="reset-filters-btn">重置筛选</button>
+        </div>
 
-</div>
+        <div class="filter-selects">
+          <select id="filter-family" class="select-control" aria-label="按主题族筛选">
+            <option value="">全部 L2 主题族</option>
+          </select>
+          <select id="filter-level" class="select-control" aria-label="按落地层级筛选">
+            <option value="">全部 L3 落地层级</option>
+            <option value="central">中央总纲 (central)</option>
+            <option value="ministerial">部委细则 (ministerial)</option>
+            <option value="fiscal">财政实际口径 (fiscal)</option>
+            <option value="local">地方实施方案 (local)</option>
+          </select>
+          <select id="filter-status" class="select-control" aria-label="按结构化状态筛选">
+            <option value="">全部状态 (structured + pending)</option>
+            <option value="structured">已补录原文条款 (structured)</option>
+            <option value="pending">仅元数据 stub (pending)</option>
+          </select>
+          <select id="filter-year" class="select-control" aria-label="按年份筛选">
+            <option value="">全部年份</option>
+          </select>
+        </div>
+
+        <div id="tag-chips" class="tag-chips"></div>
+      </div>
+
+      <div class="results-toolbar">
+        <div id="results-count">正在加载数据…</div>
+        <div>索引构建日期：<span id="generated-date" class="mono">—</span> · 点击任意政策可查看原文摘录并复制规范引用</div>
+      </div>
+
+      <div id="policy-list" class="policy-list"></div>
+    </section>
+
+    <!-- 视图 2：L2 主题族演进时间轴 -->
+    <section id="view-timeline" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-timeline">
+      <div id="timeline-family-switcher" class="family-switcher"></div>
+      <div id="timeline-content"></div>
+    </section>
+
+    <!-- 视图 3：L3 落地链条追踪 -->
+    <section id="view-lineage" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-lineage">
+      <div id="lineage-family-switcher" class="family-switcher"></div>
+      <div id="lineage-content"></div>
+    </section>
+
+    <!-- 视图 4：跨版本条款对比器 -->
+    <section id="view-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-compare">
+      <div class="panel-card">
+        <div id="compare-presets" class="preset-strip"></div>
+
+        <div class="compare-selectors">
+          <div>
+            <label for="compare-left" style="display:block;font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:4px;">基准政策 A（旧版 / 上位总纲）</label>
+            <select id="compare-left" class="select-control"></select>
+          </div>
+          <div>
+            <button type="button" class="btn" id="compare-swap-btn" title="交换基准 A 与对照 B">⇄ 交换</button>
+          </div>
+          <div>
+            <label for="compare-right" style="display:block;font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:4px;">对照政策 B（新版 / 下位专项）</label>
+            <select id="compare-right" class="select-control"></select>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:0.85rem;color:var(--ink-secondary);">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="compare-diff-only"> 仅显示有差异/新增删的条款
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="compare-show-analysis" checked> 显示条款旁的「分析（非原文）」注释
+          </label>
+        </div>
+      </div>
+
+      <div id="compare-output"></div>
+    </section>
+
+  </main>
+
+  <!-- 政策详情与标准引用抽屉/弹窗 -->
+  <div id="policy-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div id="modal-title"></div>
+        <button type="button" class="btn" id="modal-close-btn" aria-label="关闭详情面板">关闭 ✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 页脚：已知限制转述与项目协作入口 -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--ink);">使用前必读：已知限制与免责声明（AGENTS.md / DISCLAIMER.md）</strong>
+        <ul style="margin:8px 0 0 18px;line-height:1.75;">
+          <li><strong>非官方且非全量</strong>：本项目为个人开源研究项目，与任何政府机构无关；采用关键词扫描 + 人工核验，查不到不等于政策不存在。</li>
+          <li><strong>三类内容分级铁律</strong>：引用政策时请仅引用「原文摘录」及官方链接；所有标注「分析（非原文）」或「归类判断」的内容均属研究判断，不得作为官方口径；<code>status: pending</code> 条目不得作任何条款性表述。</li>
+          <li><strong>不构成建议</strong>：本仓库及看板内容不构成投资建议、法律意见或项目申报依据。发现讹误欢迎提 Issue，所有更正均公开留痕（如 C-002）。</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--ink);">开源协作与深度追踪订阅</strong>
+        <p style="margin-top:8px;">
+          核心结构化数据与脚本永久开源（CC BY 4.0 / MIT）。如需定制行业落地追踪或报错指正：
+        </p>
+        <p style="margin-top:8px;">
+          📮 邮件：<a href="mailto:focus688@outlook.com?subject=政策雷达反馈或订阅">focus688@outlook.com</a><br>
+          🐙 Issues：<a href="https://github.com/Focus688/china-policy-radar/issues" target="_blank" rel="noopener">GitHub Issues</a> ·
+          <a href="https://github.com/Focus688/china-policy-radar/blob/master/CHANNELS.md" target="_blank" rel="noopener">可申报资金通道清单</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
 </body>
 </html>

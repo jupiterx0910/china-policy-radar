@@ -11,6 +11,7 @@ sources:
 tags: [顶层设计]
 status: pending
 supersedes: null
+level: central
 ---
 
 # 中共中央关于制定国民经济和社会发展第十五个五年规划的建议

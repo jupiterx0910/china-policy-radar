@@ -1,25 +1,36 @@
-name: 索引漂移闸门
+name: 数据校验与索引漂移闸门 (v2)
 
-# data/ 或 catalog/ 变了但 index.json 没重建 → PR 阶段直接红。
-# 推到 main 后 rebuild-index 工作流会自动修复，但那段窗口期里
-# AI agent 读到的是过期索引；这里把窗口关掉。
+# PR 与主分支质量闸门：
+# 1. tests/ 单元测试
+# 2. validate_data.py（L1/L2/L3 Schema + 一手来源铁律 + 上下位引用无环）
+# 3. build_index.py --check（index.json + docs/data/radar-data.json + feed.xml 零漂移）
+# 4. diff_policy.py --check（L2 自动时间轴零漂移）
+# 5. watch_gov.py --self-test（巡检时效闸门自检）
 on:
   push:
     branches: [master, main]
     paths:
       - "data/**"
       - "catalog/**"
+      - "schema/**"
+      - "diffs/**"
+      - "docs/**"
+      - "scripts/**"
+      - "tests/**"
       - "index.json"
-      - "scripts/build_index.py"
-      - "scripts/build_stubs.py"
+      - "feed.xml"
       - ".github/workflows/index-check.yml"
   pull_request:
     paths:
       - "data/**"
       - "catalog/**"
+      - "schema/**"
+      - "diffs/**"
+      - "docs/**"
+      - "scripts/**"
+      - "tests/**"
       - "index.json"
-      - "scripts/build_index.py"
-      - "scripts/build_stubs.py"
+      - "feed.xml"
       - ".github/workflows/index-check.yml"
   workflow_dispatch:
 
@@ -27,7 +38,7 @@ permissions:
   contents: read
 
 jobs:
-  drift:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -35,8 +46,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: index.json 与 data/ 零漂移
+      - name: 运行单元测试 (tests/)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: 校验数据与 L2/L3 Schema 完整性
+        run: python3 scripts/validate_data.py
+
+      - name: index.json + radar-data.json + feed.xml 零漂移
         run: python3 scripts/build_index.py --check
+
+      - name: L2 主题族时间轴零漂移
+        run: python3 scripts/diff_policy.py --check
 
       - name: 巡检脚本离线自检（时效闸门）
         run: python3 scripts/watch_gov.py --self-test

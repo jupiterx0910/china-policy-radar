@@ -11,6 +11,12 @@ sources:
 tags: [数据要素]
 status: pending
 supersedes: null
+policy_family: data-elements
+family_role: governance
+level: ministerial
+parent_id: null
+parent_basis: null
+parent_evidence: null
 ---
 
 # 《国家数据标准体系建设指南》

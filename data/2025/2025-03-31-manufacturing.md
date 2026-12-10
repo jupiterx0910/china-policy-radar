@@ -11,6 +11,7 @@ sources:
 tags: [智能制造]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 工业和信息化部办公厅 财政部办公厅关于开展第二批制造业新型技术改造城市试点工作的通知

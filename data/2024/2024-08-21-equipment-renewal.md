@@ -11,6 +11,12 @@ sources:
 tags: [设备更新, 能源]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: sector
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为贯彻落实国务院《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），推动能源重点领域大规模设备更新和技术改造，国家发展改革委、国家能源局组织编制了《能源重点领域大规模设备更新实施方案》。"
 ---
 
 # 关于印发《能源重点领域大规模设备更新实施方案》的通知

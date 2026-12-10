@@ -11,6 +11,7 @@ sources:
 tags: [信息基础设施]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 关于推动新型信息基础设施协调发展有关事项的通知

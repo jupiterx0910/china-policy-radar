@@ -11,6 +11,7 @@ sources:
 tags: [机器人]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 应急管理部 工业和信息化部关于加快应急机器人发展的指导意见

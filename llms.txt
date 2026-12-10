@@ -36,7 +36,9 @@
 - **[可申报通道清单](CHANNELS.md)** — 资金与项目通道（含 600.6 亿国家 AI 产业投资基金）
 - [政策清单（2024 至今，条数以 index.json 的 count 为准）](catalog/2024-now-central-policies.md)
 - [人工核验清单（27 份重点文件）](catalog/central-ai-tech-2024-2026.md)
-- [「人工智能+」政策族：用词演进 + 13 份部委专项文件](diffs/AI-plus-timeline.md)
+- [「人工智能+」政策族：用词演进 + 部委专项文件](diffs/AI-plus-timeline.md)
+- [「数据要素」政策族：演进时间轴 + L3 落地链条](diffs/data-elements-timeline.md)
+- [「设备更新（两新）」政策族：贴息参数演进 + L3 落地链条](diffs/equipment-renewal-timeline.md)
 - [「人工智能+制造」专项行动实施意见（工信部联科〔2025〕279号）](data/2025/2025-12-25-ai-plus-manufacturing.md)
 - [「人工智能+软件」专项行动实施方案（工信部信发〔2026〕209号）](data/2026/2026-09-11-ai-plus-software.md)
 - [回测记分牌：新质生产力意见](scoreboard/2026-10-09-xin-zhi-shengchanli.md)
@@ -45,11 +47,16 @@
 | 日期 | 文件 | 主题 |
 |---|---|---|
 | 2026-10-09 | 中共中央 国务院关于发展新质生产力的意见 | 新质生产力 / 人工智能+ / 5方面19项 |
-| 2025-08-26 | 国务院关于深入实施"人工智能+"行动的意见 | 国发〔2025〕11号 |
+| 2025-08-26 | 国务院关于深入实施"人工智能+"行动的意见 | 国发〔2025〕11号（人工智能+总纲锚点） |
+| 2024-10-09 | 中共中央办公厅 国务院办公厅关于加快公共数据资源开发利用的意见 | 数据要素总纲锚点 |
+| 2024-03-07 | 国务院关于印发《推动大规模设备更新和消费品以旧换新行动方案》的通知 | 国发〔2024〕7号（两新总纲锚点） |
 
-## 索引文件
+## 索引与订阅文件
 
-- 完整机器可读索引：[index.json](index.json)
+- 完整机器可读总索引：[index.json](index.json)
+- Web 看板全量数据包（含条款摘录与落地树）：[docs/data/radar-data.json](docs/data/radar-data.json)
+- Atom 1.0 订阅源：[feed.xml](feed.xml)
+- 交互式 Web 看板：[docs/index.html](docs/index.html)
 - 站点地图：[sitemap.md](sitemap.md)
 
 ## 免责声明

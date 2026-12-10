@@ -10,7 +10,14 @@ sources:
     type: primary
 tags: [设备更新, 消费]
 status: pending
-supersedes: null
+supersedes: 2025-01-08-equipment-renewal
+policy_family: equipment-renewal
+family_role: supplement
+level: fiscal
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为全面贯彻党的二十大和二十届历次全会精神，认真落实中央经济工作会议部署，根据《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），经国务院同意，现就2026年实施大规模设备更新和消费品以旧换新政策通知如下。"
+diff_notes: "2026 年度接续政策：标题去掉“加力扩围”，超长期特别国债支持“两新”转入常态化年度安排"
 ---
 
 # 国家发展改革委 财政部关于2026年实施大规模设备更新和消费品以旧换新政策的通知

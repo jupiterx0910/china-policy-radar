@@ -11,6 +11,7 @@ sources:
 tags: [新质生产力, 监管]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 市场监管总局 工业和信息化部关于印发《计量支撑产业新质生产力发展行动方案（2025—2030年）》的通知

@@ -11,6 +11,12 @@ sources:
 tags: [设备更新, 监管]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: sector
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为贯彻落实《国务院关于印发〈推动大规模设备更新和消费品以旧换新行动方案〉的通知》（国发〔2024〕7号），加快推动特种设备更新，现就有关事项通知如下。"
 ---
 
 # 市场监管总局关于加快推动特种设备更新有关工作的通知

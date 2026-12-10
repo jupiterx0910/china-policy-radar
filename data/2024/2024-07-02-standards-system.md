@@ -10,7 +10,14 @@ sources:
     type: primary
 tags: [人工智能+, 标准体系]
 status: pending
-supersedes: null
+supersedes: 2024-06-05-standards-system
+policy_family: ai-plus
+family_role: governance
+level: ministerial
+parent_id: 2024-06-05-standards-system
+parent_basis: inferred
+parent_evidence: null
+diff_notes: "四部门联合正式印发版（工信部联科〔2024〕113号），对应 2024-06-05 建设指南条目"
 ---
 
 # 四部门关于印发国家人工智能产业综合标准化体系建设指南（2024版）的通知

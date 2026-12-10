@@ -11,6 +11,13 @@ sources:
 tags: [数据要素]
 status: structured
 supersedes: null
+policy_family: data-elements
+family_role: implementation
+level: ministerial
+parent_id: 2024-12-30-data-industry
+parent_basis: inferred
+parent_evidence: null
+diff_notes: "将 2024-12《数据产业指导意见》中的第三方数据服务机构单独升格为专项意见，新增面向 AI 的高质量数据集流通专条"
 ---
 
 # 国家数据局等部门关于培育数据流通服务机构 加快推进数据要素市场化价值化的意见

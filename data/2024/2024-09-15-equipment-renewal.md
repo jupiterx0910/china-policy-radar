@@ -11,6 +11,12 @@ sources:
 tags: [设备更新, 金融供给, 消费]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: implementation
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为深入贯彻落实党中央、国务院决策部署，按照国务院印发的《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号）相关工作安排，督促引导金融租赁公司、企业集团财务公司、消费金融公司和汽车金融公"
 ---
 
 # 国家金融监督管理总局办公厅关于促进非银行金融机构支持大规模设备更新和消费品以旧换新行动的通知

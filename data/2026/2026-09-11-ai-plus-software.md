@@ -19,6 +19,13 @@ sources:
     accessed: 2026-10-10
 tags: [人工智能+, 软件, 工信部, 专项行动, 智能体]
 supersedes: null
+policy_family: ai-plus
+family_role: sector
+level: ministerial
+parent_id: 2025-08-26-ai-plus
+parent_basis: inferred
+parent_evidence: null
+status: structured
 ---
 
 # "人工智能+软件"专项行动实施方案

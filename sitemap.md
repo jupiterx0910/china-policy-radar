@@ -24,7 +24,13 @@
 | [`catalog/2024-now-central-policies.md`](catalog/2024-now-central-policies.md) | 2024 至今中央及部委政策清单（机器扫描）|
 | [`catalog/central-ai-tech-2024-2026.md`](catalog/central-ai-tech-2024-2026.md) | 26 份重点文件（人工核验）|
 | [`diffs/AI-plus-timeline.md`](diffs/AI-plus-timeline.md) | 「人工智能+」用词演进 + 部委专项文件 |
-| [`schema/policy.schema.json`](schema/policy.schema.json) | 数据格式定义 |
+| [`diffs/data-elements-timeline.md`](diffs/data-elements-timeline.md) | 「数据要素」演进时间轴 + L3 落地树 |
+| [`diffs/equipment-renewal-timeline.md`](diffs/equipment-renewal-timeline.md) | 「设备更新（两新）」贴息参数演进 + L3 落地树 |
+| [`schema/policy.schema.json`](schema/policy.schema.json) | L1/L2/L3 数据格式定义 |
+| [`schema/families.json`](schema/families.json) | L2 主题族注册表 |
+| [`docs/index.html`](docs/index.html) | 交互式 Web 看板（检索 / L2 时间轴 / L3 落地链 / 条款对比器） |
+| [`docs/data/radar-data.json`](docs/data/radar-data.json) | 前端全量数据包（含条款与落地树） |
+| [`feed.xml`](feed.xml) | Atom 1.0 订阅源 |
 
 ## 可申报通道
 
@@ -65,19 +71,24 @@
 | [`CORRECTIONS.md`](CORRECTIONS.md) | **更正记录**（公开、不静默修改）|
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | 协作与分工约定 |
 
-## 工具
+## 工具与测试
 
 | 路径 | 用途 |
 |---|---|
+| `scripts/policy_parser.py` | 统一解析层（front matter + 原文条款与分析隔离抽取） |
+| `scripts/validate_data.py` | 数据与 L2/L3 Schema 完整性校验 |
+| `scripts/diff_policy.py` | L2 主题族时间轴生成与跨版本条款对比引擎 |
+| `scripts/query_policy.py` | CLI 检索、L3 落地树与规范引用输出 |
+| `scripts/build_index.py` | 生成 `index.json` + `docs/data/radar-data.json` + `feed.xml` |
 | `scripts/fetch_gov.py` | 抓取单篇政策原文 |
 | `scripts/watch_gov.py` | 政策巡检（发现新文件）|
 | `scripts/build_catalog.py` | 生成政策清单 |
 | `scripts/build_stubs.py` | catalog → data stub 生成 |
-| `scripts/build_index.py` | 生成 index.json |
 | `scripts/check_links.py` | 外部链接失效巡检 |
 | `scripts/check_scoreboard.py` | 记分牌观察节点到期检查 |
+| `tests/` | 单元测试套件 |
 | `state/seen.json` | 巡检状态 |
 
 ---
 
-最后更新：2026-10-10
+最后更新：2026-12-09

@@ -14,6 +14,12 @@ sources:
 tags: [数据要素]
 status: pending
 supersedes: null
+policy_family: data-elements
+family_role: governance
+level: ministerial
+parent_id: 2024-10-09-public-data
+parent_basis: inferred
+parent_evidence: null
 ---
 
 # 《关于完善数据流通安全治理 更好促进数据要素市场化价值化的实施方案》
