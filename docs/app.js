@@ -10,6 +10,7 @@
     query: "",
     familyFilter: "",
     levelFilter: "",
+    regionFilter: "",
     statusFilter: "",
     yearFilter: "",
     tagFilter: "",
@@ -251,6 +252,15 @@
     optNone.textContent = "未归入三大主题族";
     famSel.appendChild(optNone);
 
+    const regSel = document.getElementById("filter-region");
+    const regCounts = state.data.stats.count_by_region || {};
+    for (const [reg, cnt] of Object.entries(regCounts)) {
+      const opt = document.createElement("option");
+      opt.value = reg;
+      opt.textContent = `${reg} (${cnt})`;
+      regSel.appendChild(opt);
+    }
+
     const years = Array.from(
       new Set(state.data.entries.map((e) => (e.date || "").slice(0, 4)).filter(Boolean))
     ).sort().reverse();
@@ -291,6 +301,8 @@
       if (state.familyFilter === "__none__" && e.policy_family) continue;
       if (state.familyFilter && state.familyFilter !== "__none__" && e.policy_family !== state.familyFilter) continue;
       if (state.levelFilter && e.level !== state.levelFilter) continue;
+      if (state.regionFilter === "__national__" && e.region) continue;
+      if (state.regionFilter && state.regionFilter !== "__national__" && e.region !== state.regionFilter) continue;
       if (state.statusFilter && e.status !== state.statusFilter) continue;
       if (state.yearFilter && !(e.date || "").startsWith(state.yearFilter)) continue;
       if (state.tagFilter && !(e.tags || []).includes(state.tagFilter)) continue;
@@ -300,7 +312,7 @@
       if (terms.length) {
         const metaBlob = [
           e.id, e.title, e.doc_number || "", (e.issuer || []).join(" "),
-          (e.tags || []).join(" "), e.policy_family || "",
+          (e.tags || []).join(" "), e.policy_family || "", e.region || "",
         ].join(" ").toLowerCase();
         const clauseBlob = (e.clauses || []).map((c) => `${c.no} ${c.heading} ${c.excerpt}`).join(" ").toLowerCase();
         const targetBlob = (e.targets || []).map((t) => `${t.when} ${t.text}`).join(" ").toLowerCase();
@@ -593,7 +605,7 @@
             ${levelBadge("central", `中央 ${lc.central || 0}`)}
             ${levelBadge("ministerial", `部委 ${lc.ministerial || 0}`)}
             ${levelBadge("fiscal", `财政口径 ${lc.fiscal || 0}`)}
-            ${levelBadge("local", `地方 ${lc.local || 0}（待补录）`)}
+            ${levelBadge("local", lc.local ? `地方 ${lc.local}` : "地方 0（待补录）")}
           </div>
         </div>
 
@@ -1031,6 +1043,10 @@
       state.levelFilter = ev.target.value;
       renderSearchResults();
     });
+    document.getElementById("filter-region").addEventListener("change", (ev) => {
+      state.regionFilter = ev.target.value;
+      renderSearchResults();
+    });
     document.getElementById("filter-status").addEventListener("change", (ev) => {
       state.statusFilter = ev.target.value;
       renderSearchResults();
@@ -1043,12 +1059,14 @@
       state.query = "";
       state.familyFilter = "";
       state.levelFilter = "";
+      state.regionFilter = "";
       state.statusFilter = "";
       state.yearFilter = "";
       state.tagFilter = "";
       document.getElementById("search-input").value = "";
       document.getElementById("filter-family").value = "";
       document.getElementById("filter-level").value = "";
+      document.getElementById("filter-region").value = "";
       document.getElementById("filter-status").value = "";
       document.getElementById("filter-year").value = "";
       document.querySelectorAll("#tag-chips [data-tag]").forEach((el) => el.classList.remove("active"));

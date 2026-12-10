@@ -58,5 +58,8 @@ jobs:
       - name: L2 主题族时间轴零漂移
         run: python3 scripts/diff_policy.py --check
 
+      - name: MCP Server 离线自检
+        run: python3 scripts/mcp_server.py --self-test
+
       - name: 巡检脚本离线自检（时效闸门）
         run: python3 scripts/watch_gov.py --self-test

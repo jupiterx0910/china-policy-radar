@@ -37,6 +37,7 @@
 | 路径 | 内容 |
 |---|---|
 | [`CHANNELS.md`](CHANNELS.md) | 资金与项目通道清单 |
+| [`docs/funding-playbook-2026.md`](docs/funding-playbook-2026.md) | 2026 人工智能与设备更新「真金白银」可申报实操简报（京·沪·粤） |
 
 ## 专题
 
@@ -75,6 +76,8 @@
 
 | 路径 | 用途 |
 |---|---|
+| `scripts/mcp_server.py` | 零依赖 MCP Server（供 Claude / Cursor / Agent 调用的 5 个防幻觉政策与资金工具） |
+| `skills/china-policy-radar/SKILL.md` | Agent Skill 接入定义（MCP + CLI 双模式） |
 | `scripts/policy_parser.py` | 统一解析层（front matter + 原文条款与分析隔离抽取） |
 | `scripts/validate_data.py` | 数据与 L2/L3 Schema 完整性校验 |
 | `scripts/diff_policy.py` | L2 主题族时间轴生成与跨版本条款对比引擎 |

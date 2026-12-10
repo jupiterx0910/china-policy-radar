@@ -41,6 +41,8 @@ scripts/policy_parser.py          统一解析层（容错 YAML + 原文条款/�
 scripts/validate_data.py          Schema、一手来源铁律与上下位引用无环校验
 scripts/diff_policy.py            L2 时间轴生成与跨版本条款级对比引擎
 scripts/query_policy.py           命令行检索、L3 落地树与规范引用输出 CLI
+scripts/mcp_server.py             零第三方依赖 MCP Server（5 个防幻觉政策/资金检索工具）
+skills/china-policy-radar/        可直接挂载的 Agent Skill（MCP + CLI 双模式）
 scripts/build_index.py            确定性生成 index.json + radar-data.json + feed.xml
 scripts/build_stubs.py            catalog → data stub 生成（status: pending）
 scripts/fetch_gov.py              抓取单篇政策原文（*.gov.cn 围栏保护）
@@ -56,10 +58,11 @@ DISCLAIMER.md / COMPLIANCE.md / LICENSE / CORRECTIONS.md / CONTRIBUTING.md   治
 
 ## 现在可以看到什么
 
-- **[🖥️ 交互式 Web 看板（`docs/`）](docs/index.html)**：全文与条款检索、L2 三大主题族演进时间轴、L3 落地链条追踪树、跨版本条款对比器
-- **[「人工智能+」政策族时间轴](diffs/AI-plus-timeline.md)**：中央动词链（开展→持续推进→深入实施→全面实施→深化拓展）+ 十余份部委行业专项
-- **[「数据要素」政策族时间轴](diffs/data-elements-timeline.md)**：数据要素× → 公共数据授权运营总纲 → 数据产业与流通服务机构（AI 高质量数据集）
-- **[「设备更新（两新）」政策族时间轴](diffs/equipment-renewal-timeline.md)**：国发〔2024〕7号总纲 → 部委分行业方案 → 财政贴息 1%→1.5%+科技创新贷款三轮迭代
+- **[🖥️ 交互式 Web 看板（`docs/`）](docs/index.html)**：全文与条款检索（支持全国/上海/北京/广东筛选）、L2 三大主题族时间轴、L3 四级落地链条追踪树、跨版本条款对比器
+- **[💰 2026「真金白银」可申报实操简报（京·沪·粤）](docs/funding-playbook-2026.md)**：算力券/模型券/语料券硬红线 + 设备更新贷款贴息 1.0→2.0 与上海三层贴息叠加拆解
+- **[「人工智能+」政策族时间轴](diffs/AI-plus-timeline.md)**：中央动词链（开展→持续推进→深入实施→全面实施→深化拓展）+ 部委与京沪粤落地
+- **[「数据要素」政策族时间轴](diffs/data-elements-timeline.md)**：数据要素× → 公共数据授权运营总纲 → 数据产业/流通机构与北京“数算模用”落地
+- **[「设备更新（两新）」政策族时间轴](diffs/equipment-renewal-timeline.md)**：国发〔2024〕7号总纲 → 部委方案 → 财政贴息 1%→1.5% → 京沪地方贴息叠加与 85:15 共担
 - **[🧭 赛道进入评估框架](frameworks/sector-entry-evaluation.md)**：退出残值判据——判断任何方向值不值得下注（含餐饮 vs OPC 对比）
 - **[🎯 可申报通道清单](CHANNELS.md)**：从专项行动文件提取的资金与项目通道（含 600.6 亿国家 AI 产业投资基金）
 - **[📌 专题：OPC 一人公司](topics/OPC-one-person-company.md)**：国家/省/市政策 16 份 + [案例清单](topics/OPC-cases.md) + [海外对照](topics/OPC-overseas.md)
@@ -70,27 +73,47 @@ DISCLAIMER.md / COMPLIANCE.md / LICENSE / CORRECTIONS.md / CONTRIBUTING.md   治
 
 ```mermaid
 flowchart LR
-    A["catalog/*.md + 官方原文"] --> B["data/&lt;年&gt;/&lt;日期&gt;-&lt;slug&gt;.md<br/>唯一事实层"]
+    A["catalog/*.md + 官方原文"] --> B["data/&lt;年&gt;/&lt;日期&gt;-&lt;slug&gt;.md<br/>唯一事实层（中央/部委/财政/地方）"]
     B --> C["scripts/policy_parser.py<br/>+ validate_data.py 校验"]
     C --> D["scripts/diff_policy.py<br/>diffs/*-timeline.md"]
     C --> E["scripts/build_index.py<br/>确定性构建"]
+    C --> H["scripts/mcp_server.py<br/>Claude / Cursor / Agent MCP"]
     E --> F["index.json + feed.xml<br/>AI Agent / RSS 订阅"]
     E --> G["docs/data/radar-data.json<br/>docs/ 交互式 Web 看板"]
 ```
 
 铁律：`data/`（配合 `schema/families.json`）是唯一事实层，`index.json`、`docs/data/radar-data.json`、`feed.xml` 与自动时间轴均为确定性投影，PR 阶段由 CI 校验零漂移。
 
-## 本地 CLI 与 AI Agent 30 秒接入
+## MCP Server / 本地 CLI / AI Agent 30 秒接入
+
+### 方式一：挂载零依赖 MCP Server（推荐 Claude Desktop / Cursor / Antigravity）
+
+无需安装任何第三方 pip 包，直接写入 `mcp_config.json` / `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "china-policy-radar": {
+      "command": "python3",
+      "args": ["/path/to/china-policy-radar/scripts/mcp_server.py"]
+    }
+  }
+}
+```
+
+提供 `policy_funding_channels`、`policy_search`、`policy_get`、`policy_lineage_tree`、`policy_compare_clauses` 5 个防幻觉工具（亦可直接加载 [`skills/china-policy-radar/SKILL.md`](skills/china-policy-radar/SKILL.md)）。
+
+### 方式二：命令行与远程 JSON 索引
 
 ```bash
-# 1) 本地 CLI 检索条款、查看 L3 落地树、做跨版本条款对比
-python3 scripts/query_policy.py 贴息
+# 1) 本地 CLI 检索地方补贴、查看四级落地树、做中央 vs 地方条款对比
+python3 scripts/query_policy.py 模型券 --region 上海
 python3 scripts/query_policy.py --tree equipment-renewal
-python3 scripts/diff_policy.py --compare 2024-06-25-equipment-renewal 2026-01-21-equipment-renewal
+python3 scripts/diff_policy.py --compare 2026-01-21-equipment-renewal 2025-01-27-shanghai-equipment-renewal
 
-# 2) 远程拉取 index.json（含 count_by_status / count_by_level / count_by_family 与一手 URL）
+# 2) 远程拉取 index.json（含 count_by_status / count_by_level / count_by_region 与一手 URL）
 curl -s https://raw.githubusercontent.com/Focus688/china-policy-radar/master/index.json \
-  | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['count'], d['count_by_status'], d['count_by_family'])"
+  | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['count'], d['count_by_level'], d['count_by_region'])"
 ```
 
 引用任何一条时请连同 `sources[0].url` 一起给出——没有 URL 的转述不进本仓库，也不应被引用。
