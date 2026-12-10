@@ -1,12 +1,18 @@
-name: 重建索引
+name: 重建索引与派生数据 (v2)
 
-# data/ 或 catalog/ 有变更时自动重建 index.json 并提交，
-# 消灭「清单加了、机器可读层忘了跑」这类漂移。
+# data/、catalog/ 或 schema/ 有变更时自动校验并重建
+# index.json、docs/data/radar-data.json、feed.xml 与自动生成的 diffs/ 时间轴。
 on:
   push:
+    branches: [master, main]
     paths:
       - "data/**"
       - "catalog/**"
+      - "schema/**"
+      - "scripts/policy_parser.py"
+      - "scripts/validate_data.py"
+      - "scripts/diff_policy.py"
+      - "scripts/query_policy.py"
       - "scripts/build_index.py"
       - "scripts/build_stubs.py"
   workflow_dispatch:
@@ -27,17 +33,23 @@ jobs:
       - name: 生成 stub（幂等，已存在则跳过）
         run: python3 scripts/build_stubs.py
 
-      - name: 重建 index.json
+      - name: 校验数据合法性（防脏数据入索引）
+        run: python3 scripts/validate_data.py
+
+      - name: 同步 L2 主题族时间轴
+        run: python3 scripts/diff_policy.py
+
+      - name: 重建 index.json + radar-data.json + feed.xml
         run: python3 scripts/build_index.py
 
       - name: 有变化则提交
         run: |
           git config user.name "policy-radar-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add index.json data/
+          git add index.json docs/data/radar-data.json feed.xml diffs/ data/
           if git diff --staged --quiet; then
-            echo "index 已最新，无需提交"
+            echo "索引与派生文件已最新，无需提交"
           else
-            git commit -m "chore: 重建 index.json ($(date +%F))"
+            git commit -m "chore: 重建 v2 索引与时间轴 ($(date +%F))"
             git push
           fi
