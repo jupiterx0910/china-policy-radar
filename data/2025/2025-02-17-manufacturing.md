@@ -11,6 +11,7 @@ sources:
 tags: [智能制造]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 工业和信息化部等八部门关于印发《新型储能制造业高质量发展行动方案》的通知

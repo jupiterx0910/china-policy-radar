@@ -11,6 +11,12 @@ sources:
 tags: [设备更新]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: supplement
+level: fiscal
+parent_id: 2024-06-25-equipment-renewal
+parent_basis: explicit
+parent_evidence: "银行 金融监管总局关于实施设备更新贷款财政贴息政策的通知》（财金〔2024〕54号）、《国家发展改革委 财政部印发〈关于加力支持大规模设备更新"
 ---
 
 # 关于设备更新贷款财政贴息政策有关事项的补充通知

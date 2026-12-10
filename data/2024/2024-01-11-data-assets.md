@@ -11,6 +11,12 @@ sources:
 tags: [数据要素]
 status: pending
 supersedes: null
+policy_family: data-elements
+family_role: governance
+level: fiscal
+parent_id: null
+parent_basis: null
+parent_evidence: null
 ---
 
 # 关于印发《关于加强数据资产管理的指导意见》的通知

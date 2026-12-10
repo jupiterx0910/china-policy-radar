@@ -11,6 +11,12 @@ sources:
 tags: [设备更新]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: sector
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为深入贯彻党中央、国务院决策部署，落实《推动大规模设备更新和消费品以旧换新行动方案》要求，推动新一轮交通运输设备更新换代，支撑构建绿色低碳交通运输体系，制定本行动方案。"
 ---
 
 # 交通运输部等十三部门关于印发《交通运输大规模设备更新行动方案》的通知

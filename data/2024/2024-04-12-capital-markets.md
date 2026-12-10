@@ -11,6 +11,7 @@ sources:
 tags: [资本市场, 监管]
 status: pending
 supersedes: null
+level: central
 ---
 
 # 关于加强监管防范风险推动资本市场高质量发展的若干意见

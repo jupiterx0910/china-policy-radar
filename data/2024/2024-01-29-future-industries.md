@@ -11,6 +11,7 @@ sources:
 tags: [未来产业]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 关于推动未来产业创新发展的实施意见

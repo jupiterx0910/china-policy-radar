@@ -11,6 +11,12 @@ sources:
 tags: [设备更新]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: sector
+level: ministerial
+parent_id: 2024-04-09-equipment-renewal-2
+parent_basis: explicit
+parent_evidence: "为贯彻落实党中央、国务院决策部署，加强对推动工业领域设备更新和技术改造工作的指导，依据《大规模设备更新和消费品以旧换新行动方案》和《推动工业领域设备更新实施方案》，工业和信息化部组织编制了《工业重点行业领域设备更新和技术改造指南》，现印发给你们，请结合实际推动实施。"
 ---
 
 # 工业和信息化部办公厅关于印发工业重点行业领域设备更新和技术改造指南的通知

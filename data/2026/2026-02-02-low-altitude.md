@@ -11,6 +11,7 @@ sources:
 tags: [低空经济, 监管]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 市场监管总局等部门关于印发《低空经济标准体系建设指南（2025年版）》的通知

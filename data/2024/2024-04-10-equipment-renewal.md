@@ -11,6 +11,12 @@ sources:
 tags: [设备更新, 消费, 监管]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: governance
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为深入贯彻中央财经委员会第四次会议精神，落实国务院《推动大规模设备更新和消费品以旧换新行动方案》部署，实施新一轮标准提升行动，更好支撑设备更新和消费品以旧换新，制定本行动方案。"
 ---
 
 # 市场监管总局等七部门关于印发《以标准提升牵引设备更新和消费品以旧换新行动方案》的通知

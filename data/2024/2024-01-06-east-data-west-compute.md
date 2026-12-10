@@ -11,6 +11,7 @@ sources:
 tags: [算力基础设施]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 关于深入实施“东数西算”工程加快构建全国一体化算力网的实施意见

@@ -11,6 +11,7 @@ sources:
 tags: [智能制造]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 《制造业企业数字化转型实施指南》

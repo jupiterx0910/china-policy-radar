@@ -11,6 +11,7 @@ sources:
 tags: [政府工作报告]
 status: pending
 supersedes: null
+level: central
 ---
 
 # 政府工作报告（2026）

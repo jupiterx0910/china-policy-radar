@@ -11,6 +11,7 @@ sources:
 tags: [智慧城市]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 关于深化智慧城市发展 推进城市全域数字化转型的指导意见

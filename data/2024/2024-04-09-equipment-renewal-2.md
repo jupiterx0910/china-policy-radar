@@ -11,6 +11,12 @@ sources:
 tags: [设备更新]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: sector
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: inferred
+parent_evidence: null
 ---
 
 # 工业和信息化部等七部门关于印发推动工业领域设备更新实施方案的通知

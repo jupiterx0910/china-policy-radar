@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Policy Record",
+  "title": "Policy Record (v2: L1 + L2 + L3)",
   "type": "object",
   "required": [
     "id",
@@ -13,21 +13,24 @@
   "properties": {
     "id": {
       "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$",
       "description": "唯一标识: <date>-<slug>, 如 2026-10-09-xin-zhi-shengchanli-yijian"
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "issuer": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "发文机关，如 ['中共中央','国务院']"
+      "description": "发文机关，如 ['中共中央','国务院']；stub 未补录时允许空数组"
     },
     "date": {
       "type": "string",
-      "format": "date"
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
     "doc_number": {
       "type": [
@@ -48,10 +51,12 @@
         ],
         "properties": {
           "publisher": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^https?://"
           },
           "type": {
             "enum": [
@@ -65,7 +70,7 @@
           }
         }
       },
-      "description": "primary = 官方原文; secondary = 权威媒体转载。至少一条 primary。"
+      "description": "primary = 官方原文; secondary = 权威媒体转载。至少一条 primary（一手来源铁律）。"
     },
     "clauses": {
       "type": "array",
@@ -79,7 +84,7 @@
         "properties": {
           "no": {
             "type": "string",
-            "description": "条款编号，如 '(十)'"
+            "description": "条款编号，如 '（十）'、'二（一）'、'第十四条'；无编号段可为空串"
           },
           "heading": {
             "type": "string",
@@ -87,11 +92,43 @@
           },
           "excerpt": {
             "type": "string",
-            "description": "原文摘录，不得改写"
+            "minLength": 1,
+            "description": "原文摘录，不得改写，不得混入分析段落"
           },
           "relevance": {
             "type": "string",
-            "description": "与产业/投资的关联（分析性，非原文）"
+            "description": "与产业/投资的关联（分析性，非原文，引用时不可当作官方口径）"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "条目作者标记的重点条款（★，属分析性标记）"
+          },
+          "section": {
+            "type": "string",
+            "description": "所在上级章节标题"
+          },
+          "key": {
+            "type": "string",
+            "description": "规范化条款编号对齐键，如 item:13 / article:14 / part:2/item:1"
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "description": "量化目标（原文表格抽取）",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "text"
+        ],
+        "properties": {
+          "when": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
           }
         }
       }
@@ -107,11 +144,14 @@
         "string",
         "null"
       ],
-      "description": "被本文件取代/修订的旧文件 id"
+      "description": "被本文件取代/修订/覆盖不一致规定的旧文件 id（L2 跨版本对比对）"
     },
     "diff_notes": {
-      "type": "string",
-      "description": "与前版本相比的增删改，政策 Diff 用"
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "与前版本相比的增删改说明（分析，非原文），政策 Diff 用"
     },
     "status": {
       "type": [
@@ -124,6 +164,95 @@
         null
       ],
       "description": "pending=stub仅元数据(条款未补录); structured=条款已补录。agent 引用 pending 条目时只能引元数据与链接,不得声称条款内容"
+    },
+    "policy_family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9-]+$",
+      "description": "L2 主题族标识（见 schema/families.json），如 ai-plus / data-elements / equipment-renewal"
+    },
+    "family_role": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "anchor",
+        "implementation",
+        "sector",
+        "supplement",
+        "governance",
+        "precursor",
+        "related",
+        null
+      ],
+      "description": "L2 族内角色：anchor=总纲锚点 | implementation=配套实施 | sector=分行业专项 | supplement=加力/补充/优化 | governance=治理与标准 | precursor=总纲前先导 | related=相关"
+    },
+    "level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "central",
+        "ministerial",
+        "fiscal",
+        "local",
+        null
+      ],
+      "description": "L3 落地层级：central=中央总纲 | ministerial=部委细则 | fiscal=财政/贴息/资金实际口径 | local=地方实施方案"
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "L3 上位政策 id（必须指向本仓库已收录条目），用于构建中央→部委→财政/地方落地树"
+    },
+    "parent_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "explicit",
+        "inferred",
+        null
+      ],
+      "description": "L3 上下位关系依据：explicit=原文明示引述上位文件 | inferred=按主题与时序归类（分析，非原文）"
+    },
+    "parent_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "当 parent_basis=explicit 时记录原文引述片段（可逐字核对）；未获取或 inferred 时为 null"
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "适用地域：local 层级填省/市名（如 上海、深圳），全国性政策为 null"
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "enum": [
+          "structured",
+          null
+        ]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "clauses": {
+        "minItems": 1
+      }
     }
   }
 }

@@ -15,6 +15,13 @@ sources:
     accessed: 2026-10-10
 tags: [人工智能+, 制造业, 工信部, 专项行动, 新型工业化]
 supersedes: null
+policy_family: ai-plus
+family_role: sector
+level: ministerial
+parent_id: 2025-08-26-ai-plus
+parent_basis: explicit
+parent_evidence: "为贯彻落实《关于深入实施“人工智能+”行动的意见》，加快推进人工智能技术在制造业融合应用，打造新质生产力，全方位、深层次、高水平赋能新型工业化，制定本实施意见。"
+status: structured
 ---
 
 # "人工智能+制造"专项行动实施意见

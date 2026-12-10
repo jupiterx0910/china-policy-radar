@@ -11,6 +11,7 @@ sources:
 tags: [顶层设计]
 status: pending
 supersedes: null
+level: central
 ---
 
 # 中共中央关于进一步全面深化改革 推进中国式现代化的决定

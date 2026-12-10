@@ -11,6 +11,7 @@ sources:
 tags: [智能制造, 生物制造]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 工业和信息化部办公厅 国家发展改革委办公厅关于开展生物制造中试能力建设平台培育工作的通知

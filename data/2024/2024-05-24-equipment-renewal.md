@@ -11,6 +11,12 @@ sources:
 tags: [设备更新]
 status: pending
 supersedes: null
+policy_family: equipment-renewal
+family_role: sector
+level: ministerial
+parent_id: 2024-03-07-equipment-renewal
+parent_basis: explicit
+parent_evidence: "为贯彻落实党中央关于推动大规模设备更新和消费品以旧换新的决策部署，根据国务院印发的《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），我们研究制定了《推动文化和旅游领域设备更新实施方案》。"
 ---
 
 # 国家发展改革委等部门关于印发《推动文化和旅游领域设备更新实施方案》的通知

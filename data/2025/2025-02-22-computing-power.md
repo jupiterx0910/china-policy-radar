@@ -11,6 +11,7 @@ sources:
 tags: [算力基础设施]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 工业和信息化部办公厅关于组织开展算力强基揭榜行动的通知

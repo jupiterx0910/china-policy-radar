@@ -11,6 +11,12 @@ sources:
 tags: [人工智能+, 标准体系]
 status: pending
 supersedes: null
+policy_family: ai-plus
+family_role: precursor
+level: ministerial
+parent_id: null
+parent_basis: null
+parent_evidence: null
 ---
 
 # 《国家人工智能产业综合标准化体系建设指南（2024版）》

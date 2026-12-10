@@ -11,6 +11,7 @@ sources:
 tags: [智能制造, 金融供给]
 status: pending
 supersedes: null
+level: ministerial
 ---
 
 # 国家金融监督管理总局 工业和信息化部 国家发展改革委关于深化制造业金融服务 助力推进新型工业化的通知
