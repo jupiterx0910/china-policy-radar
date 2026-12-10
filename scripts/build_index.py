@@ -68,6 +68,22 @@ PRESET_COMPARISONS = [
         "highlight": "第三方数据服务企业升格为独立文件，并新增面向 AI 的高质量数据集流通专条",
     },
     {
+        "id": "equip-national-vs-shanghai-stack",
+        "label": "国家贴息 2.0（财金2号）→ 上海地方三层贴息叠加（沪发改环资21号）",
+        "family": "equipment-renewal",
+        "left": "2026-01-21-equipment-renewal",
+        "right": "2025-01-27-shanghai-equipment-renewal",
+        "highlight": "中央 1.5% 贴息在上海如何叠加特别国债额外贴息与市级技改贴息（封顶实际利率）+ 1000 万门槛",
+    },
+    {
+        "id": "ai-voucher-miit-vs-shanghai",
+        "label": "八部门「AI+制造」算力券号召 → 上海 2026「模塑申城」三券申报细则",
+        "family": "ai-plus",
+        "left": "2025-12-25-ai-plus-manufacturing",
+        "right": "2026-04-30-shanghai-moshu-subsidy",
+        "highlight": "部委“鼓励地方给予算力券模型券”如何落地为每季度首月申报、严卡非关联方与纳入 OPC 创业",
+    },
+    {
         "id": "ai-ethics-vs-anthropomorphic",
         "label": "AI 科技伦理审查办法 vs 拟人化互动服务管理暂行办法",
         "family": "ai-plus",
@@ -95,6 +111,7 @@ def build_doc(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]:
     by_status: dict[str, int] = {}
     by_level: dict[str, int] = {}
     by_family: dict[str, int] = {}
+    by_region: dict[str, int] = {}
 
     for p in pols:
         srcs = [
@@ -109,6 +126,7 @@ def build_doc(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]:
             "doc_number": p.doc_number,
             "status": p.status,
             "level": p.level,
+            "region": p.region,
             "policy_family": p.policy_family,
             "family_role": p.family_role,
             "parent_id": p.parent_id,
@@ -124,6 +142,8 @@ def build_doc(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]:
             by_level[p.level] = by_level.get(p.level, 0) + 1
         if p.policy_family:
             by_family[p.policy_family] = by_family.get(p.policy_family, 0) + 1
+        if p.region:
+            by_region[p.region] = by_region.get(p.region, 0) + 1
 
     return {
         "repo": "china-policy-radar",
@@ -134,6 +154,7 @@ def build_doc(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]:
         "count_by_status": by_status,
         "count_by_level": by_level,
         "count_by_family": by_family,
+        "count_by_region": by_region,
         "clauses_count": sum(e["clauses_count"] for e in entries),
         "families": [
             {
@@ -169,6 +190,7 @@ def build_radar_data(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]
     by_status: dict[str, int] = {}
     by_level: dict[str, int] = {}
     by_family: dict[str, int] = {}
+    by_region: dict[str, int] = {}
     all_tags: dict[str, int] = {}
 
     full_entries = []
@@ -178,6 +200,8 @@ def build_radar_data(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]
             by_level[p.level] = by_level.get(p.level, 0) + 1
         if p.policy_family:
             by_family[p.policy_family] = by_family.get(p.policy_family, 0) + 1
+        if p.region:
+            by_region[p.region] = by_region.get(p.region, 0) + 1
         for tg in p.tags:
             all_tags[tg] = all_tags.get(tg, 0) + 1
 
@@ -185,6 +209,8 @@ def build_radar_data(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]
             {"publisher": s.get("publisher"), "url": s["url"], "type": s.get("type") or "primary"}
             for s in p.sources if s.get("url")
         ]
+        base_lbl = pp.LEVELS.get(p.level or "", {}).get("label", p.level or "未分级")
+        lvl_lbl = f"{base_lbl}·{p.region}" if p.region else base_lbl
         full_entries.append({
             "id": p.id,
             "title": p.title,
@@ -193,7 +219,7 @@ def build_radar_data(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]
             "doc_number": p.doc_number,
             "status": p.status,
             "level": p.level,
-            "level_label": pp.LEVELS.get(p.level or "", {}).get("label", p.level or "未分级"),
+            "level_label": lvl_lbl,
             "region": p.region,
             "policy_family": p.policy_family,
             "family_role": p.family_role,
@@ -250,6 +276,7 @@ def build_radar_data(data_dir: Path = DATA, root: Path = ROOT) -> dict[str, Any]
             "count_by_status": by_status,
             "count_by_level": by_level,
             "count_by_family": by_family,
+            "count_by_region": by_region,
             "clauses_count": sum(len(e["clauses"]) for e in full_entries),
             "parent_links_count": sum(1 for e in full_entries if e["parent_id"]),
         },

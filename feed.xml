@@ -5,8 +5,44 @@
   <id>https://github.com/Focus688/china-policy-radar</id>
   <link rel="alternate" type="text/html" href="https://github.com/Focus688/china-policy-radar"/>
   <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/Focus688/china-policy-radar/master/feed.xml"/>
-  <updated>2026-10-09T00:00:00Z</updated>
+  <updated>2026-11-20T00:00:00Z</updated>
   <author><name>China Policy Radar (Unofficial Open-Source Project)</name></author>
+  <entry>
+    <id>urn:china-policy-radar:2026-11-20-beijing-data-innovation-center</id>
+    <title>北京市政务服务和数据管理局关于印发《推进数智北京创新中心高质量发展工作方案》的通知</title>
+    <link rel="alternate" href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261208_4976494.html"/>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <category term="数据要素"/>
+    <category term="人工智能+"/>
+    <category term="算力券"/>
+    <category term="模型券"/>
+    <category term="地方补贴"/>
+    <category term="family:data-elements"/>
+    <summary type="text">[地方|已结构化 3 条条款] 发文：北京市政务服务和数据管理局（京政数发〔2026〕8号）。摘录示例（原文）：“1.畅通“先创新、再授权”公共数据使用路径：1.畅通“先创新、再授权”公共数据使用路径。……”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-11-12-beijing-ai-plus-audiovisual</id>
+    <title>北京市广播电视局 北京市经济和信息化局等部门关于印发《北京市促进“人工智能+视听”产业高质量发展行动方案（2025-2029年）》的通知</title>
+    <link rel="alternate" href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261207_4973469.html"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="智能终端"/>
+    <category term="地方补贴"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[地方|已结构化 2 条条款] 发文：北京市广播电视局、北京市经济和信息化局、北京市科学技术委员会、中关村科技园区管理委员会、北京市发展和改革委员会、北京市政务服务和数据管理局。摘录示例（原文）：“16.赋能终端应用（端侧AI芯片+算法+智能体）：16.赋能终端应用。……”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-10-31-guangdong-gba-green-compute</id>
+    <title>广东省人民政府办公厅关于印发《广东省推进粤港澳大湾区世界级绿色低碳产业集群建设实施方案》的通知</title>
+    <link rel="alternate" href="https://www.gd.gov.cn/zwgk/wjk/qbwj/yfb/content/post_4983463.html"/>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="算力基础设施"/>
+    <category term="设备更新"/>
+    <category term="能源"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[地方|已结构化 3 条条款] 发文：广东省人民政府办公厅（粤府办〔2026〕13号）。摘录示例（原文）：“11.绿色算力基础设施（算力电力协同与绿电直连）：11. 绿色算力基础设施。落实“东数西算”战略，大力推进粤港澳大湾区枢纽算力基础设施绿色低碳发展，建立算力电力协同机制，加快绿色算力技术协同创新与产业化应用。重点推广液冷散热、智能调优等高效节能技术，规模化应用高效电源模块、高可靠性储能及可循环材料等低碳产品，通过绿电直连、“风光”</summary>
+  </entry>
   <entry>
     <id>urn:china-policy-radar:2026-10-09-xin-zhi-shengchanli-yijian</id>
     <title>中共中央 国务院关于发展新质生产力的意见</title>
@@ -79,6 +115,20 @@
     <category term="能源"/>
     <category term="family:ai-plus"/>
     <summary type="text">[部委|已结构化 4 条条款] 发文：国家发展改革委、国家能源局、工业和信息化部、国家数据局（国能发科技〔2026〕34号）。摘录示例（原文）：“（一）统筹优化能源资源与算力布局：统筹大型新能源基地与国家算力枢纽规划布局，推动算力设施、互联网骨干直联点在新能源富集地区有序合理汇集，促进新能源就近就地消纳。结合地区能源、水资源等承载力，探索百万千瓦级人工智能算力设施与配套能源系统协同建设，选择具备条件的地区开展试点，推动算电协同一体化发展。”</summary>
+  </entry>
+  <entry>
+    <id>urn:china-policy-radar:2026-04-30-shanghai-moshu-subsidy</id>
+    <title>上海市经济信息化委关于组织2026年度上海市“模塑申城”工程相关补贴申报工作的通知</title>
+    <link rel="alternate" href="https://www.shanghai.gov.cn/gwk/search/content/cd1dcb1e5cb4449cbc36c69befafcc0a"/>
+    <updated>2026-04-30T00:00:00Z</updated>
+    <category term="人工智能+"/>
+    <category term="算力券"/>
+    <category term="模型券"/>
+    <category term="语料券"/>
+    <category term="地方补贴"/>
+    <category term="OPC"/>
+    <category term="family:ai-plus"/>
+    <summary type="text">[地方|已结构化 5 条条款] 发文：上海市经济和信息化委员会（沪经信智〔2026〕248号）。摘录示例（原文）：“一、支持范围（重点领域与行业）：聚焦智能终端、在线新经济、自动驾驶、具身智能、科学智能、OPC创业等重点领域和生产性服务业、金融、教育、医疗健康、文旅、城市治理、广告、交通等重点行业，支持在沪经营的相关人工智能大模型、智能体研发与应用单位。”</summary>
   </entry>
   <entry>
     <id>urn:china-policy-radar:2026-04-10-ai-plus-2</id>
@@ -297,40 +347,5 @@
     <updated>2025-08-08T00:00:00Z</updated>
     <category term="能源"/>
     <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（发改能源规〔2025〕976号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
-  </entry>
-  <entry>
-    <id>urn:china-policy-radar:2025-07-22-doc-a1522618</id>
-    <title>关于加强商业航天项目质量监督管理工作的通知</title>
-    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202507/content_7033049.htm"/>
-    <updated>2025-07-22T00:00:00Z</updated>
-    <category term="待分类"/>
-    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文。条款尚未补录，请访问官方一手链接查阅原文。</summary>
-  </entry>
-  <entry>
-    <id>urn:china-policy-radar:2025-07-17-new-quality-productive-forces</id>
-    <title>市场监管总局 工业和信息化部关于印发《计量支撑产业新质生产力发展行动方案（2025—2030年）》的通知</title>
-    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202507/content_7032440.htm"/>
-    <updated>2025-07-17T00:00:00Z</updated>
-    <category term="新质生产力"/>
-    <category term="监管"/>
-    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（国市监计量发〔2025〕59号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
-  </entry>
-  <entry>
-    <id>urn:china-policy-radar:2025-06-30-ai-plus</id>
-    <title>国家知识产权局办公室关于开展“人工智能+”知识产权信息公共服务应用场景建设的通知</title>
-    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202506/content_7030006.htm"/>
-    <updated>2025-06-30T00:00:00Z</updated>
-    <category term="人工智能+"/>
-    <category term="family:ai-plus"/>
-    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（国知办函服字〔2025〕479号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
-  </entry>
-  <entry>
-    <id>urn:china-policy-radar:2025-06-12-manufacturing</id>
-    <title>工业和信息化部办公厅 国家发展改革委办公厅关于开展生物制造中试能力建设平台培育工作的通知</title>
-    <link rel="alternate" href="https://www.gov.cn/zhengce/zhengceku/202506/content_7027390.htm"/>
-    <updated>2025-06-12T00:00:00Z</updated>
-    <category term="智能制造"/>
-    <category term="生物制造"/>
-    <summary type="text">[部委|status:pending 仅元数据] 发文：见官方原文（工信厅联消费函〔2025〕234号）。条款尚未补录，请访问官方一手链接查阅原文。</summary>
   </entry>
 </feed>

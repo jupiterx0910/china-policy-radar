@@ -37,6 +37,7 @@ def search_policies(
     query: str | None = None,
     family: str | None = None,
     level: str | None = None,
+    region: str | None = None,
     status: str | None = None,
     tag: str | None = None,
     issuer: str | None = None,
@@ -52,6 +53,11 @@ def search_policies(
             continue
         if level and p.level != level:
             continue
+        if region:
+            r_low = region.lower()
+            p_reg = (p.region or "全国").lower()
+            if r_low not in p_reg and r_low not in p.title.lower():
+                continue
         if status and p.status != status:
             continue
         if tag and not any(tag.lower() in t.lower() for t in p.tags):
@@ -68,7 +74,7 @@ def search_policies(
         if terms:
             meta_blob = " ".join([
                 p.id, p.title, p.doc_number or "", " ".join(p.issuer), " ".join(p.tags),
-                p.policy_family or "",
+                p.policy_family or "", p.region or "",
             ]).lower()
             clause_blobs = [f"{c.no} {c.heading} {c.excerpt}".lower() for c in p.clauses]
             target_blob = " ".join(f"{t['when']} {t['text']}" for t in p.targets).lower()
@@ -80,6 +86,8 @@ def search_policies(
                     score += 10
                 if p.doc_number and t in p.doc_number.lower():
                     score += 12
+                if p.region and t in p.region.lower():
+                    score += 8
                 if any(t in tg.lower() for tg in p.tags):
                     score += 6
             for c in p.clauses:
@@ -127,13 +135,16 @@ def build_tree(policies: list[pp.Policy], target: str) -> dict[str, Any]:
         if pol.id in seen:
             return {"id": pol.id, "title": pol.title, "cycle": True, "children": []}
         nxt = seen | {pol.id}
+        base_lbl = pp.LEVELS.get(pol.level or "", {}).get("label", pol.level or "—")
+        lvl_lbl = f"{base_lbl}·{pol.region}" if pol.region else base_lbl
         return {
             "id": pol.id,
             "date": pol.date,
             "title": pol.title,
             "doc_number": pol.doc_number,
             "level": pol.level,
-            "level_label": pp.LEVELS.get(pol.level or "", {}).get("label", pol.level or "—"),
+            "region": pol.region,
+            "level_label": lvl_lbl,
             "status": pol.status,
             "family": pol.policy_family,
             "role": pol.family_role,
@@ -223,6 +234,7 @@ def main() -> int:
     ap.add_argument("-q", "--keyword", help="检索关键词（同位置参数 query）")
     ap.add_argument("--family", help="按 L2 主题族过滤（ai-plus / data-elements / equipment-renewal）")
     ap.add_argument("--level", help="按 L3 层级过滤（central / ministerial / fiscal / local）")
+    ap.add_argument("--region", help="按地区过滤（如 上海 / 北京 / 广东 / 全国）")
     ap.add_argument("--status", choices=["structured", "pending"], help="按条目状态过滤")
     ap.add_argument("--tag", help="按标签子串过滤")
     ap.add_argument("--issuer", help="按发文机关子串过滤")
@@ -321,7 +333,7 @@ def main() -> int:
     kw = args.query if args.query is not None else args.keyword
     hits = search_policies(
         policies, query=kw, family=args.family, level=args.level,
-        status=args.status, tag=args.tag, issuer=args.issuer,
+        region=args.region, status=args.status, tag=args.tag, issuer=args.issuer,
         since=args.since, until=args.until,
     )
     total = len(hits)
@@ -340,6 +352,7 @@ def main() -> int:
                     "doc_number": h["policy"].doc_number,
                     "status": h["policy"].status,
                     "level": h["policy"].level,
+                    "region": h["policy"].region,
                     "policy_family": h["policy"].policy_family,
                     "parent_id": h["policy"].parent_id,
                     "tags": h["policy"].tags,
@@ -357,7 +370,8 @@ def main() -> int:
     print(f"命中 {total} 条（显示前 {len(shown)} 条）| 注：非全量收录，查不到不等于不存在")
     for h in shown:
         p = h["policy"]
-        lvl = pp.LEVELS.get(p.level or "", {}).get("label", p.level or "—")
+        base_lvl = pp.LEVELS.get(p.level or "", {}).get("label", p.level or "—")
+        lvl = f"{base_lvl}·{p.region}" if p.region else base_lvl
         fam = f" [{p.policy_family}]" if p.policy_family else ""
         dn = f" ({p.doc_number})" if p.doc_number else ""
         print(f"- {p.date} [{lvl}|{p.status}]{fam} {p.title}{dn}")

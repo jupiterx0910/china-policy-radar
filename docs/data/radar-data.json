@@ -5,23 +5,29 @@
   "official": false,
   "generated": "2026-12-10",
   "stats": {
-    "count": 90,
+    "count": 96,
     "count_by_status": {
-      "structured": 20,
+      "structured": 26,
       "pending": 70
     },
     "count_by_level": {
+      "local": 6,
       "central": 13,
       "ministerial": 69,
       "fiscal": 8
     },
     "count_by_family": {
-      "ai-plus": 22,
-      "data-elements": 9,
-      "equipment-renewal": 16
+      "data-elements": 10,
+      "ai-plus": 25,
+      "equipment-renewal": 18
     },
-    "clauses_count": 87,
-    "parent_links_count": 37
+    "count_by_region": {
+      "北京": 3,
+      "广东": 1,
+      "上海": 2
+    },
+    "clauses_count": 107,
+    "parent_links_count": 43
   },
   "levels": {
     "central": {
@@ -58,35 +64,43 @@
     "人工智能+",
     "设备更新",
     "数据要素",
+    "消费",
     "待分类",
     "智能制造",
-    "消费",
     "监管",
     "能源",
+    "地方补贴",
+    "算力基础设施",
     "顶层设计",
     "政府工作报告",
     "机器人",
-    "算力基础设施",
     "专项行动",
     "低空经济",
     "工信部",
     "新质生产力",
     "标准体系",
+    "模型券",
+    "算力券",
     "金融供给",
     "AI治理",
+    "OPC",
     "产业政策",
     "信息基础设施",
     "创业投资",
     "制造业",
     "教育",
     "数字人才",
+    "数据中心",
     "新型工业化",
     "智慧城市",
     "智能体",
+    "智能终端",
     "未来产业",
     "物流成本",
     "生物制造",
     "科技创新",
+    "语料券",
+    "贴息",
     "资本市场",
     "软件"
   ],
@@ -172,11 +186,12 @@
         "部分行业（如“人工智能+交通运输”在民航发〔2025〕24号原文中被提及，但单独全文尚未收入本库 data/）",
         "各部委专项文件发布后的地方试点与中试基地国家级入围名单尚未获取（见 CHANNELS.md 第四节）"
       ],
-      "member_count": 22,
-      "structured_count": 13,
+      "member_count": 25,
+      "structured_count": 16,
       "level_counts": {
         "ministerial": 21,
-        "central": 1
+        "central": 1,
+        "local": 3
       },
       "rollout_windows": {
         "t0": "2025-08-26",
@@ -184,7 +199,7 @@
         "d30": 1,
         "d90": 2,
         "d180": 4,
-        "after_180": 9,
+        "after_180": 12,
         "pre_anchor": 5
       },
       "tree_roots": [
@@ -194,6 +209,7 @@
           "title": "《国家人工智能产业综合标准化体系建设指南（2024版）》",
           "doc_number": null,
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "ai-plus",
@@ -208,6 +224,7 @@
               "title": "四部门关于印发国家人工智能产业综合标准化体系建设指南（2024版）的通知",
               "doc_number": "工信部联科〔2024〕113号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "ai-plus",
@@ -225,6 +242,7 @@
           "title": "国家药监局综合司关于印发药品监管人工智能典型应用场景清单的通知",
           "doc_number": "药监综函〔2024〕313号",
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "ai-plus",
@@ -240,6 +258,7 @@
           "title": "关于印发《人工智能生成合成内容标识办法》的通知",
           "doc_number": "国信办通字〔2025〕2号",
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "ai-plus",
@@ -255,6 +274,7 @@
           "title": "国家知识产权局办公室关于开展“人工智能+”知识产权信息公共服务应用场景建设的通知",
           "doc_number": "国知办函服字〔2025〕479号",
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "ai-plus",
@@ -270,6 +290,7 @@
           "title": "国务院关于深入实施\"人工智能+\"行动的意见",
           "doc_number": "国发〔2025〕11号",
           "level": "central",
+          "region": null,
           "level_label": "中央",
           "status": "structured",
           "family": "ai-plus",
@@ -284,6 +305,7 @@
               "title": "国家发展改革委 国家能源局关于推进“人工智能+”能源高质量发展的实施意见",
               "doc_number": "国能发科技〔2025〕73号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "ai-plus",
@@ -299,6 +321,7 @@
               "title": "关于促进和规范“人工智能+医疗卫生”应用发展的实施意见",
               "doc_number": "国卫办规划发〔2025〕30号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "ai-plus",
@@ -314,6 +337,7 @@
               "title": "工业和信息化部办公厅关于开展2025年人工智能产业及赋能新型工业化创新任务揭榜挂帅工作的通知",
               "doc_number": "工信厅科函〔2025〕427号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "ai-plus",
@@ -329,6 +353,7 @@
               "title": "中国民用航空局关于印发推动“人工智能+民航”高质量发展实施意见的通知",
               "doc_number": "民航发〔2025〕24号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "ai-plus",
@@ -344,6 +369,7 @@
               "title": "\"人工智能+制造\"专项行动实施意见",
               "doc_number": "工信部联科〔2025〕279号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -359,6 +385,7 @@
               "title": "工业和信息化部办公厅关于印发《工业互联网和人工智能融合赋能行动方案》的通知",
               "doc_number": "工信厅信管〔2025〕76号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -374,6 +401,7 @@
               "title": "国家发展改革委等部门关于加快招标投标领域人工智能推广应用的实施意见",
               "doc_number": "发改法规〔2026〕195号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -389,6 +417,7 @@
               "title": "国家药监局关于“人工智能+药品监管”的实施意见",
               "doc_number": "国药监综〔2026〕6号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -404,6 +433,7 @@
               "title": "工业和信息化部等十部门关于印发《人工智能科技伦理审查与服务办法（试行）》的通知",
               "doc_number": "工信部联科〔2026〕75号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -419,6 +449,7 @@
               "title": "人工智能拟人化互动服务管理暂行办法",
               "doc_number": null,
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -434,6 +465,7 @@
               "title": "教育部等五部门关于印发《“人工智能+教育”行动计划》的通知",
               "doc_number": "教科信〔2026〕1号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -444,11 +476,28 @@
               "children": []
             },
             {
+              "id": "2026-04-30-shanghai-moshu-subsidy",
+              "date": "2026-04-30",
+              "title": "上海市经济信息化委关于组织2026年度上海市“模塑申城”工程相关补贴申报工作的通知",
+              "doc_number": "沪经信智〔2026〕248号",
+              "level": "local",
+              "region": "上海",
+              "level_label": "地方·上海",
+              "status": "structured",
+              "family": "ai-plus",
+              "role": "implementation",
+              "parent_basis": "inferred",
+              "parent_evidence": null,
+              "url": "https://www.shanghai.gov.cn/gwk/search/content/cd1dcb1e5cb4449cbc36c69befafcc0a",
+              "children": []
+            },
+            {
               "id": "2026-05-08-ai-plus",
               "date": "2026-05-08",
               "title": "国家发展改革委 国家能源局 工业和信息化部 国家数据局印发《关于促进人工智能与能源双向赋能的行动方案》的通知",
               "doc_number": "国能发科技〔2026〕34号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -456,7 +505,24 @@
               "parent_basis": "explicit",
               "parent_evidence": "署，认真落实《国务院关于深入实施“人工智能+”行动的意见》（国发〔2025〕11号）有关要求，强化能源对人工智能发展的基础支撑作用，发挥人工智",
               "url": "https://www.gov.cn/zhengce/zhengceku/202605/content_7068153.htm",
-              "children": []
+              "children": [
+                {
+                  "id": "2026-10-31-guangdong-gba-green-compute",
+                  "date": "2026-10-31",
+                  "title": "广东省人民政府办公厅关于印发《广东省推进粤港澳大湾区世界级绿色低碳产业集群建设实施方案》的通知",
+                  "doc_number": "粤府办〔2026〕13号",
+                  "level": "local",
+                  "region": "广东",
+                  "level_label": "地方·广东",
+                  "status": "structured",
+                  "family": "ai-plus",
+                  "role": "implementation",
+                  "parent_basis": "inferred",
+                  "parent_evidence": null,
+                  "url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yfb/content/post_4983463.html",
+                  "children": []
+                }
+              ]
             },
             {
               "id": "2026-06-10-ai-plus",
@@ -464,6 +530,7 @@
               "title": "工业和信息化部关于印发《“人工智能+信息通信”创新发展实施意见（2026—2028年）》的通知",
               "doc_number": "工信部通信〔2026〕121号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -479,6 +546,7 @@
               "title": "商务部等8部门关于加快“人工智能+消费”发展的实施意见",
               "doc_number": "商建发2026年第89号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -494,6 +562,7 @@
               "title": "关于加快推进“人工智能＋人社”应用发展的实施意见",
               "doc_number": "人社部发〔2026〕40号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -509,6 +578,7 @@
               "title": "\"人工智能+软件\"专项行动实施方案",
               "doc_number": "工信部信发〔2026〕209号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "ai-plus",
@@ -516,6 +586,22 @@
               "parent_basis": "inferred",
               "parent_evidence": null,
               "url": "https://www.gov.cn/zhengce/zhengceku/202609/content_7080773.htm",
+              "children": []
+            },
+            {
+              "id": "2026-11-12-beijing-ai-plus-audiovisual",
+              "date": "2026-11-12",
+              "title": "北京市广播电视局 北京市经济和信息化局等部门关于印发《北京市促进“人工智能+视听”产业高质量发展行动方案（2025-2029年）》的通知",
+              "doc_number": null,
+              "level": "local",
+              "region": "北京",
+              "level_label": "地方·北京",
+              "status": "structured",
+              "family": "ai-plus",
+              "role": "sector",
+              "parent_basis": "explicit",
+              "parent_evidence": "为深入贯彻落实《国务院关于深入实施“人工智能+”行动的意见》（国发〔2025〕11号）和《北京市推动“人工智能+”行动计划（2024-2025年）》，推动“人工智能+视听”创新发展，北京市广播电视局，北京市经济和信息化局，北京市科学技术委员会、中关村科技园区管理委员会，北京市发展和改革委员会，北京市政务服务和数据管理局联合制定了《北京市促进“人工智能+视听”产业高质量发展行动方案（2025-2029年）》，现印发给你们，请结合实际认真贯彻落实。",
+              "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261207_4973469.html",
               "children": []
             }
           ]
@@ -539,11 +625,14 @@
         "2026-04-03-ai-plus-2",
         "2026-04-10-ai-plus",
         "2026-04-10-ai-plus-2",
+        "2026-04-30-shanghai-moshu-subsidy",
         "2026-05-08-ai-plus",
         "2026-06-10-ai-plus",
         "2026-06-18-ai-plus",
         "2026-07-08-ai-plus",
-        "2026-09-11-ai-plus-software"
+        "2026-09-11-ai-plus-software",
+        "2026-10-31-guangdong-gba-green-compute",
+        "2026-11-12-beijing-ai-plus-audiovisual"
       ]
     },
     {
@@ -656,12 +745,13 @@
         "公共数据资源登记实施细则与价格形成机制配套文件（发改委/国家数据局后续配套）尚未全部入库",
         "各省市公共数据授权运营实施方案与首批运营机构名单未收录（L3 地方层待补）"
       ],
-      "member_count": 9,
-      "structured_count": 3,
+      "member_count": 10,
+      "structured_count": 4,
       "level_counts": {
         "ministerial": 7,
         "fiscal": 1,
-        "central": 1
+        "central": 1,
+        "local": 1
       },
       "rollout_windows": {
         "t0": "2024-10-09",
@@ -669,7 +759,7 @@
         "d30": 0,
         "d90": 1,
         "d180": 1,
-        "after_180": 2,
+        "after_180": 3,
         "pre_anchor": 4
       },
       "tree_roots": [
@@ -679,6 +769,7 @@
           "title": "关于印发《\"数据要素×\"三年行动计划（2024—2026年）》的通知",
           "doc_number": "国数政策〔2023〕11号",
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "data-elements",
@@ -694,6 +785,7 @@
           "title": "关于印发《关于加强数据资产管理的指导意见》的通知",
           "doc_number": "财资〔2023〕141号",
           "level": "fiscal",
+          "region": null,
           "level_label": "财政口径",
           "status": "pending",
           "family": "data-elements",
@@ -709,6 +801,7 @@
           "title": "促进和规范数据跨境流动规定",
           "doc_number": "第16号令",
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "data-elements",
@@ -724,6 +817,7 @@
           "title": "《国家数据标准体系建设指南》",
           "doc_number": "发改数据〔2024〕1426号",
           "level": "ministerial",
+          "region": null,
           "level_label": "部委",
           "status": "pending",
           "family": "data-elements",
@@ -739,6 +833,7 @@
           "title": "关于加快公共数据资源开发利用的意见",
           "doc_number": null,
           "level": "central",
+          "region": null,
           "level_label": "中央",
           "status": "structured",
           "family": "data-elements",
@@ -753,6 +848,7 @@
               "title": "关于促进数据产业高质量发展的指导意见",
               "doc_number": "发改数据〔2024〕1836号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "structured",
               "family": "data-elements",
@@ -767,6 +863,7 @@
                   "title": "关于加强数据要素学科专业建设和数字人才队伍建设的意见",
                   "doc_number": "发改数据〔2025〕1425号",
                   "level": "ministerial",
+                  "region": null,
                   "level_label": "部委",
                   "status": "pending",
                   "family": "data-elements",
@@ -782,6 +879,7 @@
                   "title": "国家数据局等部门关于培育数据流通服务机构 加快推进数据要素市场化价值化的意见",
                   "doc_number": "国数政策〔2026〕6号",
                   "level": "ministerial",
+                  "region": null,
                   "level_label": "部委",
                   "status": "structured",
                   "family": "data-elements",
@@ -799,6 +897,7 @@
               "title": "《关于完善数据流通安全治理 更好促进数据要素市场化价值化的实施方案》",
               "doc_number": "发改数据〔2025〕18号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "data-elements",
@@ -814,6 +913,7 @@
               "title": "国家知识产权局办公室关于开展“人工智能+”知识产权信息公共服务应用场景建设的通知",
               "doc_number": "国知办函服字〔2025〕479号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "ai-plus",
@@ -821,6 +921,22 @@
               "parent_basis": "explicit",
               "parent_evidence": "为贯彻落实中共中央办公厅 国务院办公厅印发的《关于加快公共数据资源开发利用的意见》，加强人工智能技术在知识产权信息公共服务领域中的应用，充分释放知识产权数据要素价值，现就开展“人工智能+”知识产权信息公共服务应用场景建设有关事项通知如下。",
               "url": "https://www.gov.cn/zhengce/zhengceku/202506/content_7030006.htm",
+              "children": []
+            },
+            {
+              "id": "2026-11-20-beijing-data-innovation-center",
+              "date": "2026-11-20",
+              "title": "北京市政务服务和数据管理局关于印发《推进数智北京创新中心高质量发展工作方案》的通知",
+              "doc_number": "京政数发〔2026〕8号",
+              "level": "local",
+              "region": "北京",
+              "level_label": "地方·北京",
+              "status": "structured",
+              "family": "data-elements",
+              "role": "implementation",
+              "parent_basis": "inferred",
+              "parent_evidence": null,
+              "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261208_4976494.html",
               "children": []
             }
           ]
@@ -835,7 +951,8 @@
         "2024-12-30-data-industry",
         "2025-01-15-data-elements",
         "2025-12-03-data-elements",
-        "2026-02-09-data-elements"
+        "2026-02-09-data-elements",
+        "2026-11-20-beijing-data-innovation-center"
       ]
     },
     {
@@ -924,20 +1041,21 @@
         "农业、教育、医疗三个领域的分行业设备更新实施方案尚未进入当前 data/ 清单（查不到不等于不存在）",
         "各省市设备更新备选项目清单与实际贴息兑付规模未获取"
       ],
-      "member_count": 16,
-      "structured_count": 3,
+      "member_count": 18,
+      "structured_count": 5,
       "level_counts": {
         "central": 1,
         "ministerial": 9,
-        "fiscal": 6
+        "fiscal": 6,
+        "local": 2
       },
       "rollout_windows": {
         "t0": "2024-03-07",
         "anchor_id": "2024-03-07-equipment-renewal",
         "d30": 0,
         "d90": 4,
-        "d180": 5,
-        "after_180": 6,
+        "d180": 6,
+        "after_180": 7,
         "pre_anchor": 0
       },
       "tree_roots": [
@@ -947,6 +1065,7 @@
           "title": "《推动大规模设备更新和消费品以旧换新行动方案》",
           "doc_number": "国发〔2024〕7号",
           "level": "central",
+          "region": null,
           "level_label": "中央",
           "status": "structured",
           "family": "equipment-renewal",
@@ -961,6 +1080,7 @@
               "title": "住房城乡建设部关于印发推进建筑和市政基础设施设备更新工作实施方案的通知",
               "doc_number": "建城规〔2024〕2号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -976,6 +1096,7 @@
               "title": "工业和信息化部等七部门关于印发推动工业领域设备更新实施方案的通知",
               "doc_number": "工信部联规〔2024〕53号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -990,6 +1111,7 @@
                   "title": "工业和信息化部办公厅关于印发工业重点行业领域设备更新和技术改造指南的通知",
                   "doc_number": "工信厅规〔2024〕33号",
                   "level": "ministerial",
+                  "region": null,
                   "level_label": "部委",
                   "status": "pending",
                   "family": "equipment-renewal",
@@ -1007,6 +1129,7 @@
               "title": "市场监管总局等七部门关于印发《以标准提升牵引设备更新和消费品以旧换新行动方案》的通知",
               "doc_number": "国市监标技发〔2024〕34号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1022,6 +1145,7 @@
               "title": "国家发展改革委等部门关于印发《推动文化和旅游领域设备更新实施方案》的通知",
               "doc_number": "发改社会〔2024〕701号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1037,6 +1161,7 @@
               "title": "交通运输部等十三部门关于印发《交通运输大规模设备更新行动方案》的通知",
               "doc_number": "交规划发〔2024〕62号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1052,6 +1177,7 @@
               "title": "关于实施设备更新贷款财政贴息政策的通知",
               "doc_number": "财金〔2024〕54号",
               "level": "fiscal",
+              "region": null,
               "level_label": "财政口径",
               "status": "structured",
               "family": "equipment-renewal",
@@ -1066,6 +1192,7 @@
                   "title": "关于设备更新贷款财政贴息政策有关事项的补充通知",
                   "doc_number": "财金〔2024〕155号",
                   "level": "fiscal",
+                  "region": null,
                   "level_label": "财政口径",
                   "status": "pending",
                   "family": "equipment-renewal",
@@ -1081,6 +1208,7 @@
                   "title": "关于优化实施设备更新贷款财政贴息政策的通知",
                   "doc_number": "财金〔2026〕2号",
                   "level": "fiscal",
+                  "region": null,
                   "level_label": "财政口径",
                   "status": "structured",
                   "family": "equipment-renewal",
@@ -1098,6 +1226,7 @@
               "title": "市场监管总局关于加快推动特种设备更新有关工作的通知",
               "doc_number": "国市监特设发〔2024〕63号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1113,6 +1242,7 @@
               "title": "国家发展改革委 财政部印发《关于加力支持大规模设备更新和消费品以旧换新的若干措施》的通知",
               "doc_number": "发改环资〔2024〕1104号",
               "level": "fiscal",
+              "region": null,
               "level_label": "财政口径",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1120,7 +1250,24 @@
               "parent_basis": "inferred",
               "parent_evidence": null,
               "url": "https://www.gov.cn/zhengce/zhengceku/202407/content_6964409.htm",
-              "children": []
+              "children": [
+                {
+                  "id": "2024-08-26-beijing-equipment-renewal",
+                  "date": "2024-08-26",
+                  "title": "北京市发展和改革委员会 北京市财政局关于印发北京市加力支持设备更新和消费品以旧换新实施方案的通知",
+                  "doc_number": "京发改规〔2024〕5号",
+                  "level": "local",
+                  "region": "北京",
+                  "level_label": "地方·北京",
+                  "status": "structured",
+                  "family": "equipment-renewal",
+                  "role": "implementation",
+                  "parent_basis": "explicit",
+                  "parent_evidence": "为全面贯彻党中央、国务院决策部署，落实《关于加力支持大规模设备更新和消费品以旧换新的若干措施》有关要求，加力支持本市设备更新和消费品以旧换新，根据《北京市积极推动设备更新和消费品以旧换新实施方案》，特制定本方案。",
+                  "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202412/t20241203_3955727.html",
+                  "children": []
+                }
+              ]
             },
             {
               "id": "2024-08-21-equipment-renewal",
@@ -1128,6 +1275,7 @@
               "title": "关于印发《能源重点领域大规模设备更新实施方案》的通知",
               "doc_number": "发改办能源〔2024〕687号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1143,6 +1291,7 @@
               "title": "国家金融监督管理总局办公厅关于促进非银行金融机构支持大规模设备更新和消费品以旧换新行动的通知",
               "doc_number": "金办发〔2024〕96号",
               "level": "ministerial",
+              "region": null,
               "level_label": "部委",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1158,6 +1307,7 @@
               "title": "关于2025年加力扩围实施大规模设备更新和消费品以旧换新政策的通知",
               "doc_number": "发改环资〔2025〕13号",
               "level": "fiscal",
+              "region": null,
               "level_label": "财政口径",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1165,7 +1315,24 @@
               "parent_basis": "explicit",
               "parent_evidence": "为全面贯彻党的二十大和二十届二中、三中全会精神，认真落实中央经济工作会议部署，根据《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），经国务院同意，现将2025年加力扩围实施大规模设备更新和消费品以旧换新政策通知如下。",
               "url": "https://www.gov.cn/zhengce/zhengceku/202501/content_6997129.htm",
-              "children": []
+              "children": [
+                {
+                  "id": "2025-01-27-shanghai-equipment-renewal",
+                  "date": "2025-01-27",
+                  "title": "关于印发《上海市关于2025年加力扩围推进大规模设备更新和消费品以旧换新工作的实施方案》的通知",
+                  "doc_number": "沪发改环资〔2025〕21号",
+                  "level": "local",
+                  "region": "上海",
+                  "level_label": "地方·上海",
+                  "status": "structured",
+                  "family": "equipment-renewal",
+                  "role": "implementation",
+                  "parent_basis": "explicit",
+                  "parent_evidence": "为落实《国家发展改革委 财政部关于2025年加力扩围实施大规模设备更新和消费品以旧换新政策的通知》（发改环资〔2025〕13号）和《上海市推动大规模设备更新和消费品以旧换新行动计划（2024-2027年）》（沪府发〔2024〕5号）有关要求，结合上海实际特制订本实施方案。",
+                  "url": "https://www.shanghai.gov.cn/gwk/search/content/9dad9ab838c14b7988593d453bccedd4",
+                  "children": []
+                }
+              ]
             },
             {
               "id": "2025-12-30-equipment-renewal",
@@ -1173,6 +1340,7 @@
               "title": "国家发展改革委 财政部关于2026年实施大规模设备更新和消费品以旧换新政策的通知",
               "doc_number": "发改环资〔2025〕1745号",
               "level": "fiscal",
+              "region": null,
               "level_label": "财政口径",
               "status": "pending",
               "family": "equipment-renewal",
@@ -1196,10 +1364,12 @@
         "2024-06-30-equipment-renewal",
         "2024-07-25-equipment-renewal",
         "2024-08-21-equipment-renewal",
+        "2024-08-26-beijing-equipment-renewal",
         "2024-09-15-equipment-renewal",
         "2024-09-20-equipment-renewal",
         "2025-01-06-equipment-renewal",
         "2025-01-08-equipment-renewal",
+        "2025-01-27-shanghai-equipment-renewal",
         "2025-12-30-equipment-renewal",
         "2026-01-21-equipment-renewal"
       ]
@@ -1239,6 +1409,22 @@
       "highlight": "第三方数据服务企业升格为独立文件，并新增面向 AI 的高质量数据集流通专条"
     },
     {
+      "id": "equip-national-vs-shanghai-stack",
+      "label": "国家贴息 2.0（财金2号）→ 上海地方三层贴息叠加（沪发改环资21号）",
+      "family": "equipment-renewal",
+      "left": "2026-01-21-equipment-renewal",
+      "right": "2025-01-27-shanghai-equipment-renewal",
+      "highlight": "中央 1.5% 贴息在上海如何叠加特别国债额外贴息与市级技改贴息（封顶实际利率）+ 1000 万门槛"
+    },
+    {
+      "id": "ai-voucher-miit-vs-shanghai",
+      "label": "八部门「AI+制造」算力券号召 → 上海 2026「模塑申城」三券申报细则",
+      "family": "ai-plus",
+      "left": "2025-12-25-ai-plus-manufacturing",
+      "right": "2026-04-30-shanghai-moshu-subsidy",
+      "highlight": "部委“鼓励地方给予算力券模型券”如何落地为每季度首月申报、严卡非关联方与纳入 OPC 创业"
+    },
+    {
       "id": "ai-ethics-vs-anthropomorphic",
       "label": "AI 科技伦理审查办法 vs 拟人化互动服务管理暂行办法",
       "family": "ai-plus",
@@ -1248,6 +1434,215 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-11-20-beijing-data-innovation-center",
+      "title": "北京市政务服务和数据管理局关于印发《推进数智北京创新中心高质量发展工作方案》的通知",
+      "issuer": [
+        "北京市政务服务和数据管理局"
+      ],
+      "date": "2026-11-20",
+      "doc_number": "京政数发〔2026〕8号",
+      "status": "structured",
+      "level": "local",
+      "level_label": "地方·北京",
+      "region": "北京",
+      "policy_family": "data-elements",
+      "family_role": "implementation",
+      "parent_id": "2024-10-09-public-data",
+      "parent_basis": "inferred",
+      "parent_evidence": null,
+      "children_ids": [],
+      "supersedes": null,
+      "diff_notes": null,
+      "structure": "总体要求 + 五大业务 19 项具体任务 + 保障措施",
+      "tags": [
+        "数据要素",
+        "人工智能+",
+        "算力券",
+        "模型券",
+        "地方补贴"
+      ],
+      "path": "data/2026/2026-11-20-beijing-data-innovation-center.md",
+      "primary_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261208_4976494.html",
+      "sources": [
+        {
+          "publisher": "北京市人民政府门户网站（首都之窗）",
+          "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261208_4976494.html",
+          "type": "primary"
+        }
+      ],
+      "citation": "《北京市政务服务和数据管理局关于印发《推进数智北京创新中心高质量发展工作方案》的通知》，北京市政务服务和数据管理局，2026-11-20，京政数发〔2026〕8号。\n来源：北京市人民政府门户网站（首都之窗）。https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261208_4976494.html",
+      "clauses": [
+        {
+          "no": "1.",
+          "heading": "畅通“先创新、再授权”公共数据使用路径",
+          "excerpt": "1.畅通“先创新、再授权”公共数据使用路径。……",
+          "relevance": "把中办国办《公共数据资源开发利用意见》在北京市级落地为「先创新试验、再正式授权」的低门槛线上申请机制。",
+          "section": "重点条款原文摘录",
+          "key": "part:1"
+        },
+        {
+          "no": "4.",
+          "heading": "引入数据商与流通利用监管沙盒",
+          "excerpt": "4.加强数据制度服务保障。建设数据要素资产化服务窗口，引入数据产权登记机构、数据交易所（中心）、数据商等市场主体，助力构建全链条数据要素服务生态。探索构建数据流通利用监管沙盒，组建协同工作组，编制业务手册，提供包容审慎创新环境。",
+          "relevance": "直接对应国家数据局《国数政策〔2026〕6号》的三类数据流通服务机构，并配套市级数据流通监管沙盒。",
+          "section": "重点条款原文摘录",
+          "key": "part:4"
+        },
+        {
+          "no": "14.",
+          "heading": "对接数据券、模型券、算力券与“首方案”补贴",
+          "excerpt": "14.加强数智创新资金政策服务。建立数智北京创新中心政策服务体系，汇聚导入相关政策，形成适用性政策清单和政策速查手册。强化低成本、高效率“数算模用”支撑服务，助力企业便捷对接数据券、模型券、算力券、“首方案”等供给补贴。加强数智场景创新成果落地支持，信息化项目若采用经过应用场景验证的技术和方案，可简化技术评审程序。制定城市副中心数智产业高质量发展专项政策，探索支持“一人公司（OPC）”等创新模式的保障机制。",
+          "relevance": "把北京的「数据券 + 模型券 + 算力券 + 首方案」四项供给侧财政补贴统一收口到“数算模用”服务链条。",
+          "section": "重点条款原文摘录",
+          "key": "part:14"
+        }
+      ],
+      "targets": [
+        {
+          "when": "时点 / 批次",
+          "text": "原文表述"
+        },
+        {
+          "when": "2026年底",
+          "text": "2026年底，数智北京创新中心高质量发展格局基本形成，五项业务有序开展，产业集聚效能初步凸显；形成并上架不少于1000个数据产品；培育开放不少于200个典型数据创新场景和智慧城市场景，形成一批可复制、可推广标杆解决方案；完成不少于80个项目的评测验证；链接不少于2000家企业，吸引不少于40家创新企业入驻并推动相关产业落地。"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-12-beijing-ai-plus-audiovisual",
+      "title": "北京市广播电视局 北京市经济和信息化局等部门关于印发《北京市促进“人工智能+视听”产业高质量发展行动方案（2025-2029年）》的通知",
+      "issuer": [
+        "北京市广播电视局",
+        "北京市经济和信息化局",
+        "北京市科学技术委员会、中关村科技园区管理委员会",
+        "北京市发展和改革委员会",
+        "北京市政务服务和数据管理局"
+      ],
+      "date": "2026-11-12",
+      "doc_number": null,
+      "status": "structured",
+      "level": "local",
+      "level_label": "地方·北京",
+      "region": "北京",
+      "policy_family": "ai-plus",
+      "family_role": "sector",
+      "parent_id": "2025-08-26-ai-plus",
+      "parent_basis": "explicit",
+      "parent_evidence": "为深入贯彻落实《国务院关于深入实施“人工智能+”行动的意见》（国发〔2025〕11号）和《北京市推动“人工智能+”行动计划（2024-2025年）》，推动“人工智能+视听”创新发展，北京市广播电视局，北京市经济和信息化局，北京市科学技术委员会、中关村科技园区管理委员会，北京市发展和改革委员会，北京市政务服务和数据管理局联合制定了《北京市促进“人工智能+视听”产业高质量发展行动方案（2025-2029年）》，现印发给你们，请结合实际认真贯彻落实。",
+      "children_ids": [],
+      "supersedes": null,
+      "diff_notes": null,
+      "structure": "总体要求 + 17 项重点任务 + 保障措施（替代原京广发〔2025〕198号）",
+      "tags": [
+        "人工智能+",
+        "智能终端",
+        "地方补贴"
+      ],
+      "path": "data/2026/2026-11-12-beijing-ai-plus-audiovisual.md",
+      "primary_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261207_4973469.html",
+      "sources": [
+        {
+          "publisher": "北京市人民政府门户网站（首都之窗）",
+          "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261207_4973469.html",
+          "type": "primary"
+        }
+      ],
+      "citation": "《北京市广播电视局 北京市经济和信息化局等部门关于印发《北京市促进“人工智能+视听”产业高质量发展行动方案（2025-2029年）》的通知》，北京市广播电视局、北京市经济和信息化局、北京市科学技术委员会、中关村科技园区管理委员会、北京市发展和改革委员会、北京市政务服务和数据管理局，2026-11-12。\n来源：北京市人民政府门户网站（首都之窗）。https://www.beijing.gov.cn/zhengce/zhengcefagui/202612/t20261207_4973469.html",
+      "clauses": [
+        {
+          "no": "16.",
+          "heading": "赋能终端应用（端侧AI芯片+算法+智能体）",
+          "excerpt": "16.赋能终端应用。……",
+          "relevance": "将国发〔2025〕11号的「新一代智能终端与智能体」拆解为 AI 眼镜、AIPC、AI 车载音视频等具体硬件品类。",
+          "section": "重点条款原文摘录",
+          "key": "part:16"
+        },
+        {
+          "no": "三、",
+          "heading": "加大资金支持（高精尖资金与文化新质生产力资金奖励）",
+          "excerpt": "加大资金支持。……",
+          "relevance": "明确三条资金渠道联动：中央预算内投资/超长期特别国债 + 北京市高精尖产业发展资金 + 文化领域新质生产力支持资金，奖励标的覆盖算力、模型、数据、作品。",
+          "section": "重点条款原文摘录",
+          "key": "part:3"
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "2026-10-31-guangdong-gba-green-compute",
+      "title": "广东省人民政府办公厅关于印发《广东省推进粤港澳大湾区世界级绿色低碳产业集群建设实施方案》的通知",
+      "issuer": [
+        "广东省人民政府办公厅"
+      ],
+      "date": "2026-10-31",
+      "doc_number": "粤府办〔2026〕13号",
+      "status": "structured",
+      "level": "local",
+      "level_label": "地方·广东",
+      "region": "广东",
+      "policy_family": "ai-plus",
+      "family_role": "implementation",
+      "parent_id": "2026-05-08-ai-plus",
+      "parent_basis": "inferred",
+      "parent_evidence": null,
+      "children_ids": [],
+      "supersedes": null,
+      "diff_notes": null,
+      "structure": "总体目标（2030 年超 6 万亿元）+ 重点产业方向 + 园区与科技创新保障",
+      "tags": [
+        "人工智能+",
+        "算力基础设施",
+        "设备更新",
+        "能源"
+      ],
+      "path": "data/2026/2026-10-31-guangdong-gba-green-compute.md",
+      "primary_url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yfb/content/post_4983463.html",
+      "sources": [
+        {
+          "publisher": "广东省人民政府门户网站",
+          "url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yfb/content/post_4983463.html",
+          "type": "primary"
+        }
+      ],
+      "citation": "《广东省人民政府办公厅关于印发《广东省推进粤港澳大湾区世界级绿色低碳产业集群建设实施方案》的通知》，广东省人民政府办公厅，2026-10-31，粤府办〔2026〕13号。\n来源：广东省人民政府门户网站。https://www.gd.gov.cn/zwgk/wjk/qbwj/yfb/content/post_4983463.html",
+      "clauses": [
+        {
+          "no": "11.",
+          "heading": "绿色算力基础设施（算力电力协同与绿电直连）",
+          "excerpt": "11. 绿色算力基础设施。落实“东数西算”战略，大力推进粤港澳大湾区枢纽算力基础设施绿色低碳发展，建立算力电力协同机制，加快绿色算力技术协同创新与产业化应用。重点推广液冷散热、智能调优等高效节能技术，规模化应用高效电源模块、高可靠性储能及可循环材料等低碳产品，通过绿电直连、“风光储”一体化及需求侧响应，扩大绿色能源利用比例。",
+          "relevance": "与国家发改委等四部门《国能发科技〔2026〕34号》（AI与能源双向赋能）第（七）条「完善算力设施绿电直连政策」在省级层面精准咬合，点名液冷散热与绿电直连。",
+          "section": "重点条款原文摘录",
+          "key": "part:11"
+        },
+        {
+          "no": "13.",
+          "heading": "重点领域大规模设备更新和节能降碳改造",
+          "excerpt": "13. 节能降碳改造。……",
+          "relevance": "把工业、能源、建筑、交通四领域大规模设备更新纳入大湾区绿色低碳集群建设主线。",
+          "section": "重点条款原文摘录",
+          "key": "part:13"
+        },
+        {
+          "no": "（十五）",
+          "heading": "低碳零碳园区建设与“以绿智算”",
+          "excerpt": "（十五）大力推进低碳零碳园区建设。……",
+          "relevance": "提出「以绿智算」园区新模式，为大湾区 AIDC（智算中心）能耗指标与绿电直供提供省级政策依据。",
+          "section": "重点条款原文摘录",
+          "key": "item:15"
+        }
+      ],
+      "targets": [
+        {
+          "when": "时点 / 批次",
+          "text": "原文表述"
+        },
+        {
+          "when": "到2030年",
+          "text": "到2030年，粤港澳大湾区绿色低碳产业集群产值超6万亿元，聚焦绿色低碳需求、前沿技术驱动、未来高成长性和战略支撑性的产业方向，布局一批绿色科技创新平台，培育一批具有国际竞争力的绿色低碳企业，对周边区域绿色高质量发展辐射带动作用进一步增强，形成若干个万亿元级绿色低碳产业集群，为实现碳达峰目标提供有力支撑。"
+        }
+      ]
+    },
     {
       "id": "2026-10-09-xin-zhi-shengchanli-yijian",
       "title": "中共中央 国务院关于发展新质生产力的意见",
@@ -1746,7 +2141,9 @@
       "parent_id": "2025-08-26-ai-plus",
       "parent_basis": "explicit",
       "parent_evidence": "署，认真落实《国务院关于深入实施“人工智能+”行动的意见》（国发〔2025〕11号）有关要求，强化能源对人工智能发展的基础支撑作用，发挥人工智",
-      "children_ids": [],
+      "children_ids": [
+        "2026-10-31-guangdong-gba-green-compute"
+      ],
       "supersedes": null,
       "diff_notes": "继 2025-09《“人工智能+”能源》单向赋能后，扩展为能源保算力绿电 + AI 助新型电力系统的双向赋能（四部门联发）",
       "structure": "10 方面 29 项",
@@ -1811,6 +2208,98 @@
         {
           "when": "相关表述",
           "text": "推动五个以上专业大模型在电网、发电、煤炭、油气等行业深度应用，推进行业数据向专业大模型汇聚整合。"
+        }
+      ]
+    },
+    {
+      "id": "2026-04-30-shanghai-moshu-subsidy",
+      "title": "上海市经济信息化委关于组织2026年度上海市“模塑申城”工程相关补贴申报工作的通知",
+      "issuer": [
+        "上海市经济和信息化委员会"
+      ],
+      "date": "2026-04-30",
+      "doc_number": "沪经信智〔2026〕248号",
+      "status": "structured",
+      "level": "local",
+      "level_label": "地方·上海",
+      "region": "上海",
+      "policy_family": "ai-plus",
+      "family_role": "implementation",
+      "parent_id": "2025-08-26-ai-plus",
+      "parent_basis": "inferred",
+      "parent_evidence": null,
+      "children_ids": [],
+      "supersedes": null,
+      "diff_notes": null,
+      "structure": "5 部分（支持范围三券方向 / 申报要求 / 申报时间及方式 / 联系方式 / 其他事项）",
+      "tags": [
+        "人工智能+",
+        "算力券",
+        "模型券",
+        "语料券",
+        "地方补贴",
+        "OPC"
+      ],
+      "path": "data/2026/2026-04-30-shanghai-moshu-subsidy.md",
+      "primary_url": "https://www.shanghai.gov.cn/gwk/search/content/cd1dcb1e5cb4449cbc36c69befafcc0a",
+      "sources": [
+        {
+          "publisher": "上海市人民政府（主动公开公文库）",
+          "url": "https://www.shanghai.gov.cn/gwk/search/content/cd1dcb1e5cb4449cbc36c69befafcc0a",
+          "type": "primary"
+        }
+      ],
+      "citation": "《上海市经济信息化委关于组织2026年度上海市“模塑申城”工程相关补贴申报工作的通知》，上海市经济和信息化委员会，2026-04-30，沪经信智〔2026〕248号。\n来源：上海市人民政府（主动公开公文库）。https://www.shanghai.gov.cn/gwk/search/content/cd1dcb1e5cb4449cbc36c69befafcc0a",
+      "clauses": [
+        {
+          "no": "一、",
+          "heading": "支持范围（重点领域与行业）",
+          "excerpt": "聚焦智能终端、在线新经济、自动驾驶、具身智能、科学智能、OPC创业等重点领域和生产性服务业、金融、教育、医疗健康、文旅、城市治理、广告、交通等重点行业，支持在沪经营的相关人工智能大模型、智能体研发与应用单位。",
+          "relevance": "首次在市级年度补贴申报通知中把「OPC创业」与具身智能、科学智能并列纳入三券支持范围。",
+          "section": "重点条款原文摘录",
+          "key": "part:1"
+        },
+        {
+          "no": "（1）",
+          "heading": "方向一 算力券",
+          "excerpt": "方向一 算力券：支持租用非关联方智能算力资源（不包括存储、网络、安全等其他服务），进行大模型、智能体研发与应用。",
+          "relevance": "严卡「非关联方」与「纯智能算力资源（不含存储/网络/安全）」，企业采购合同时须拆分计价以免审核剔除。",
+          "section": "重点条款原文摘录",
+          "key": "item:1"
+        },
+        {
+          "no": "（2）",
+          "heading": "方向二 模型券（Token券）",
+          "excerpt": "方向二 模型券（Token券）：支持调用非关联方云平台部署的第三方大模型API产生的费用，或采用第三方大模型私有化部署方式，推进大模型垂类应用落地。",
+          "relevance": "同时覆盖公有云 API Token 调用费与第三方大模型私有化部署费两类商业形态；入驻浦东/徐汇 AI 小镇可由运营公司统筹申报。",
+          "section": "重点条款原文摘录",
+          "key": "item:2"
+        },
+        {
+          "no": "（3）",
+          "heading": "方向三 语料券",
+          "excerpt": "方向三 语料券：支持购买非关联方的高质量语料进行大模型、智能体等研发和应用。",
+          "relevance": "直接为第三方合规语料/高质量数据集交易提供市级财政买单机制。",
+          "section": "重点条款原文摘录",
+          "key": "item:3"
+        },
+        {
+          "no": "三（一）",
+          "heading": "申报批次与窗口期",
+          "excerpt": "（一）本年度计划开展4批次申报，本批次申报受理时间为2026年5月8日10：00至2026年5月27日16：00，后续批次每季度首月受理申报。",
+          "relevance": "常态化每季度首月开放申报窗口，通过专项资金平台（zxzj.sheitc.sh.gov.cn）线上直报，且声明从未委托任何中介收费代理。",
+          "section": "重点条款原文摘录",
+          "key": "part:3/item:1"
+        }
+      ],
+      "targets": [
+        {
+          "when": "时点 / 批次",
+          "text": "原文表述"
+        },
+        {
+          "when": "2026年度（共4批次）",
+          "text": "（一）本年度计划开展4批次申报，本批次申报受理时间为2026年5月8日10：00至2026年5月27日16：00，后续批次每季度首月受理申报。"
         }
       ]
     },
@@ -3025,11 +3514,13 @@
         "2026-04-03-ai-plus-2",
         "2026-04-10-ai-plus",
         "2026-04-10-ai-plus-2",
+        "2026-04-30-shanghai-moshu-subsidy",
         "2026-05-08-ai-plus",
         "2026-06-10-ai-plus",
         "2026-06-18-ai-plus",
         "2026-07-08-ai-plus",
-        "2026-09-11-ai-plus-software"
+        "2026-09-11-ai-plus-software",
+        "2026-11-12-beijing-ai-plus-audiovisual"
       ],
       "supersedes": null,
       "diff_notes": null,
@@ -3626,6 +4117,80 @@
       "targets": []
     },
     {
+      "id": "2025-01-27-shanghai-equipment-renewal",
+      "title": "关于印发《上海市关于2025年加力扩围推进大规模设备更新和消费品以旧换新工作的实施方案》的通知",
+      "issuer": [
+        "上海市发展和改革委员会",
+        "上海市财政局"
+      ],
+      "date": "2025-01-27",
+      "doc_number": "沪发改环资〔2025〕21号",
+      "status": "structured",
+      "level": "local",
+      "level_label": "地方·上海",
+      "region": "上海",
+      "policy_family": "equipment-renewal",
+      "family_role": "implementation",
+      "parent_id": "2025-01-08-equipment-renewal",
+      "parent_basis": "explicit",
+      "parent_evidence": "为落实《国家发展改革委 财政部关于2025年加力扩围实施大规模设备更新和消费品以旧换新政策的通知》（发改环资〔2025〕13号）和《上海市推动大规模设备更新和消费品以旧换新行动计划（2024-2027年）》（沪府发〔2024〕5号）有关要求，结合上海实际特制订本实施方案。",
+      "children_ids": [],
+      "supersedes": null,
+      "diff_notes": null,
+      "structure": "4 部分 20 条（加力推进设备更新 / 扩围支持消费品以旧换新 / 加强资金管理 / 加强组织实施）",
+      "tags": [
+        "设备更新",
+        "贴息",
+        "地方补贴",
+        "消费"
+      ],
+      "path": "data/2025/2025-01-27-shanghai-equipment-renewal.md",
+      "primary_url": "https://www.shanghai.gov.cn/gwk/search/content/9dad9ab838c14b7988593d453bccedd4",
+      "sources": [
+        {
+          "publisher": "上海市人民政府（主动公开公文库）",
+          "url": "https://www.shanghai.gov.cn/gwk/search/content/9dad9ab838c14b7988593d453bccedd4",
+          "type": "primary"
+        }
+      ],
+      "citation": "《关于印发《上海市关于2025年加力扩围推进大规模设备更新和消费品以旧换新工作的实施方案》的通知》，上海市发展和改革委员会、上海市财政局，2025-01-27，沪发改环资〔2025〕21号。\n来源：上海市人民政府（主动公开公文库）。https://www.shanghai.gov.cn/gwk/search/content/9dad9ab838c14b7988593d453bccedd4",
+      "clauses": [
+        {
+          "no": "（一）",
+          "heading": "扩大重点领域设备更新项目支持范围",
+          "excerpt": "（一）扩大重点领域设备更新项目支持范围。在继续支持工业、用能设备、能源电力、交通运输、物流、环境基础设施、教育、文旅、医疗、老旧电梯等领域设备更新基础上，将支持范围进一步扩展至电子信息、安全生产、设施农业等领域。……",
+          "relevance": "电子信息领域明确点名支持集成电路、智能终端、智能模组、新型显示、通信、精密检测设备更新。",
+          "section": "重点条款原文摘录",
+          "key": "item:1"
+        },
+        {
+          "no": "（三）",
+          "heading": "加力实施设备更新贷款贴息（三层叠加）",
+          "excerpt": "（三）加力实施设备更新贷款贴息。组织符合有关条件的经营主体申报国家科技创新和技术改造再贷款，在中央财政贴息1.5个百分点基础上，积极申请国家超长期特别国债额外贴息，在符合相关要求的情况下与本市技术改造贷款贴息政策叠加同享，最高贷款贴息不超过企业实际贷款利率。（责任单位：市经济信息化委、中国人民银行上海总部、市发展改革委、市财政局）",
+          "relevance": "极具实操含金量的一条：允许「中央财政 1.5% + 超长期特别国债额外贴息 + 上海市技改贴息」三层叠加同享，上限封顶为企业实际贷款利率（理论可贴至零息）。",
+          "section": "重点条款原文摘录",
+          "key": "item:3"
+        },
+        {
+          "no": "（四）",
+          "heading": "加大设备更新补贴力度",
+          "excerpt": "（四）加大设备更新补贴力度。实施技术改造设备更新补助，将重点领域设备更新支持门槛降低至1000万元。在继续开展工业通信业节能减排和合同能源管理补贴的基础上，实施本市工业通信业用能设备更新专项支持政策，对采购符合支持范围的用能设备，按照不超过新购1级能效设备投资额20%、新购2级能效设备投资额15%的标准予以补贴。（责任单位：市经济信息化委、市发展改革委、市财政局，各区相关部门）",
+          "relevance": "给出两条硬数字口径：① 重点领域技改设备更新门槛降至 1000 万元；② 1 级/2 级能效用能设备直接补投资额 20% / 15%。",
+          "section": "重点条款原文摘录",
+          "key": "item:4"
+        },
+        {
+          "no": "（十六）",
+          "heading": "央地资金 85:15 共担机制",
+          "excerpt": "（十六）加强消费品以旧换新等资金管理。……",
+          "relevance": "公开了国家超长期特别国债与上海地方财政 85%:15% 的真实分担比例。",
+          "section": "重点条款原文摘录",
+          "key": "item:16"
+        }
+      ],
+      "targets": []
+    },
+    {
       "id": "2025-01-15-data-elements",
       "title": "《关于完善数据流通安全治理 更好促进数据要素市场化价值化的实施方案》",
       "issuer": [
@@ -3682,7 +4247,9 @@
       "parent_id": "2024-03-07-equipment-renewal",
       "parent_basis": "explicit",
       "parent_evidence": "为全面贯彻党的二十大和二十届二中、三中全会精神，认真落实中央经济工作会议部署，根据《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），经国务院同意，现将2025年加力扩围实施大规模设备更新和消费品以旧换新政策通知如下。",
-      "children_ids": [],
+      "children_ids": [
+        "2025-01-27-shanghai-equipment-renewal"
+      ],
       "supersedes": null,
       "diff_notes": "2025 年度加力扩围：中央财政贴息提至 1.5 个百分点并叠加超长期特别国债额外贴息",
       "structure": "",
@@ -3943,7 +4510,8 @@
       "children_ids": [
         "2024-12-30-data-industry",
         "2025-01-15-data-elements",
-        "2025-06-30-ai-plus"
+        "2025-06-30-ai-plus",
+        "2026-11-20-beijing-data-innovation-center"
       ],
       "supersedes": null,
       "diff_notes": null,
@@ -4143,6 +4711,72 @@
       "targets": []
     },
     {
+      "id": "2024-08-26-beijing-equipment-renewal",
+      "title": "北京市发展和改革委员会 北京市财政局关于印发北京市加力支持设备更新和消费品以旧换新实施方案的通知",
+      "issuer": [
+        "北京市发展和改革委员会",
+        "北京市财政局"
+      ],
+      "date": "2024-08-26",
+      "doc_number": "京发改规〔2024〕5号",
+      "status": "structured",
+      "level": "local",
+      "level_label": "地方·北京",
+      "region": "北京",
+      "policy_family": "equipment-renewal",
+      "family_role": "implementation",
+      "parent_id": "2024-07-25-equipment-renewal",
+      "parent_basis": "explicit",
+      "parent_evidence": "为全面贯彻党中央、国务院决策部署，落实《关于加力支持大规模设备更新和消费品以旧换新的若干措施》有关要求，加力支持本市设备更新和消费品以旧换新，根据《北京市积极推动设备更新和消费品以旧换新实施方案》，特制定本方案。",
+      "children_ids": [],
+      "supersedes": null,
+      "diff_notes": null,
+      "structure": "3 部分 13 条（加大设备更新支持力度 / 加力支持消费品以旧换新 / 加强组织实施）",
+      "tags": [
+        "设备更新",
+        "地方补贴",
+        "消费",
+        "数据中心"
+      ],
+      "path": "data/2024/2024-08-26-beijing-equipment-renewal.md",
+      "primary_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202412/t20241203_3955727.html",
+      "sources": [
+        {
+          "publisher": "北京市人民政府门户网站（首都之窗）",
+          "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202412/t20241203_3955727.html",
+          "type": "primary"
+        }
+      ],
+      "citation": "《北京市发展和改革委员会 北京市财政局关于印发北京市加力支持设备更新和消费品以旧换新实施方案的通知》，北京市发展和改革委员会、北京市财政局，2024-08-26，京发改规〔2024〕5号。\n来源：北京市人民政府门户网站（首都之窗）。https://www.beijing.gov.cn/zhengce/zhengcefagui/202412/t20241203_3955727.html",
+      "clauses": [
+        {
+          "no": "（一）",
+          "heading": "加强设备更新项目组织实施（降低国债申报门槛）",
+          "excerpt": "（一）加强设备更新项目组织实施。持续推动轨道交通、供热和天然气等设备更新和制造业企业数字化绿色化改造，加快组织能源电力、老旧电梯领域设备更新以及数据中心等重点行业绿色低碳改造。……",
+          "relevance": "北京方案专门点名「数据中心等重点行业绿色低碳改造」与「降低超长期特别国债资金申报门槛支持中小企业」。",
+          "section": "重点条款原文摘录",
+          "key": "item:1"
+        },
+        {
+          "no": "（六）",
+          "heading": "提高个人乘用车报废更新补贴标准（翻倍并自动补差）",
+          "excerpt": "（六）提高个人乘用车报废更新补贴标准。对《2024年北京市汽车以旧换新补贴实施细则》中补贴标准进行调整，报废符合标准的旧车并购买新能源乘用车的，由原来补贴1万元提高到2万元；报废符合标准的旧车并购买2.0升及以下排量燃油乘用车的，由原来补贴7000元提高到1.5万元。……",
+          "relevance": "新能源车报废换新补贴由 1 万元翻倍至 2 万元，且对前期已申报消费者实行追溯追加补差。",
+          "section": "重点条款原文摘录",
+          "key": "item:6"
+        },
+        {
+          "no": "（十二）",
+          "heading": "一视同仁支持不同所有制与注册地企业",
+          "excerpt": "（十二）营造良好市场环境。……",
+          "relevance": "明确禁止在「两新」补贴与项目招投标中设置所有制或本地注册歧视门槛。",
+          "section": "重点条款原文摘录",
+          "key": "item:12"
+        }
+      ],
+      "targets": []
+    },
+    {
       "id": "2024-08-21-equipment-renewal",
       "title": "关于印发《能源重点领域大规模设备更新实施方案》的通知",
       "issuer": [],
@@ -4267,7 +4901,9 @@
       "parent_id": "2024-03-07-equipment-renewal",
       "parent_basis": "inferred",
       "parent_evidence": null,
-      "children_ids": [],
+      "children_ids": [
+        "2024-08-26-beijing-equipment-renewal"
+      ],
       "supersedes": null,
       "diff_notes": null,
       "structure": "",
